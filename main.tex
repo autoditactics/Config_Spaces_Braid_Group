@@ -1,1570 +1,1062 @@
 \documentclass{amsart}
-\usepackage{amssymb}
-\usepackage{tikz-cd}
+\usepackage{mathrsfs,comment}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage[normalem]{ulem}
+\usepackage{url}
+\usepackage{enumerate}
+%%% hyperref stuff is taken from AGT style file
 \usepackage{hyperref}
-\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
-  bookmarksnumbered=true,pdfstartview=FitH,
-  pdftitle={Homotopy Groups of Configuration Spaces},pdfauthor={Yili Wen}}
+\usepackage{tikz-cd}
+\usepackage{amssymb}
+
+\hypersetup{%
+  bookmarksnumbered=true,%
+  colorlinks=true,%
+  linkcolor=blue,%
+  citecolor=blue,%
+  filecolor=blue,%
+  menucolor=blue,%
+  urlcolor=blue,%
+  pdfnewwindow=true,%
+  pdfstartview=FitBH}   
+
+\let\fullref\autoref
+%
+%  \autoref is very crude.  It uses counters to distinguish environments
+%  so that if say {lemma} uses the {theorem} counter, then autrorefs
+%  which should come out Lemma X.Y in fact come out Theorem X.Y.  To
+%  correct this give each its own counter eg:
+%                 \newtheorem{theorem}{Theorem}[section]
+%                 \newtheorem{lemma}{Lemma}[section]
+%  and then equate the counters by commands like:
+%                 \makeatletter
+%                   \let\c@lemma\c@theorem
+%                  \makeatother
+%
+%  To work correctly the environment name must have a corrresponding 
+%  \XXXautorefname defined.  The following command does the job:
+%
+\def\makeautorefname#1#2{\expandafter\def\csname#1autorefname\endcsname{#2}}
+%
+%  Some standard autorefnames.  If the environment name for an autoref 
+%  you need is not listed below, add a similar line to your TeX file:
+%  
+%\makeautorefname{equation}{Equation}%
+\def\equationautorefname~#1\null{(#1)\null}
+\makeautorefname{footnote}{footnote}%
+\makeautorefname{item}{item}%
+\makeautorefname{figure}{Figure}%
+\makeautorefname{table}{Table}%
+\makeautorefname{part}{Part}%
+\makeautorefname{appendix}{Appendix}%
+\makeautorefname{chapter}{Chapter}%
+\makeautorefname{section}{Section}%
+\makeautorefname{subsection}{Section}%
+\makeautorefname{subsubsection}{Section}%
+\makeautorefname{theorem}{Theorem}%
+\makeautorefname{thm}{Theorem}%
+\makeautorefname{cor}{Corollary}%
+\makeautorefname{lem}{Lemma}%
+\makeautorefname{prop}{Proposition}%
+\makeautorefname{pro}{Property}
+\makeautorefname{conj}{Conjecture}%
+\makeautorefname{defn}{Definition}%
+\makeautorefname{notn}{Notation}
+\makeautorefname{notns}{Notations}
+\makeautorefname{rem}{Remark}%
+\makeautorefname{quest}{Question}%
+\makeautorefname{exmp}{Example}%
+\makeautorefname{ax}{Axiom}%
+\makeautorefname{claim}{Claim}%
+\makeautorefname{ass}{Assumption}%
+\makeautorefname{asss}{Assumptions}%
+\makeautorefname{con}{Construction}%
+\makeautorefname{prob}{Problem}%
+\makeautorefname{warn}{Warning}%
+\makeautorefname{obs}{Observation}%
+\makeautorefname{conv}{Convention}%
 
 \DeclareMathOperator{\im}{im}
-\DeclareMathOperator{\Orb}{Orb}
-\DeclareMathOperator{\Stab}{Stab}
-\newcommand{\bbR}{\mathbb{R}}
-\newcommand{\bbZ}{\mathbb{Z}}
-\newtheorem{thm}{Theorem}[section]
-\newtheorem{cor}[thm]{Corollary}
-\newtheorem{prop}[thm]{Proposition}
-\newtheorem{lem}[thm]{Lemma}
-\theoremstyle{definition}
-\newtheorem{defn}[thm]{Definition}
-\newtheorem{exmp}[thm]{Example}
-\newtheorem{rem}[thm]{Remark}
-\numberwithin{equation}{section}
 
+\newcommand{\bbA}{\mathbb{A}}
+\newcommand{\bbB}{\mathbb{B}}
+\newcommand{\bbC}{\mathbb{C}}
+\newcommand{\bbD}{\mathbb{D}}
+\newcommand{\bbE}{\mathbb{E}}
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbG}{\mathbb{G}}
+\newcommand{\bbH}{\mathbb{H}}
+\newcommand{\bbI}{\mathbb{I}}
+\newcommand{\bbJ}{\mathbb{J}}
+\newcommand{\bbK}{\mathbb{K}}
+\newcommand{\bbL}{\mathbb{L}}
+\newcommand{\bbM}{\mathbb{M}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbO}{\mathbb{O}}
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbS}{\mathbb{S}}
+\newcommand{\bbT}{\mathbb{T}}
+\newcommand{\bbU}{\mathbb{U}}
+\newcommand{\bbV}{\mathbb{V}}
+\newcommand{\bbW}{\mathbb{W}}
+\newcommand{\bbX}{\mathbb{X}}
+\newcommand{\bbY}{\mathbb{Y}}
+\newcommand{\bbZ}{\mathbb{Z}}
+%
+%                  *** End of hyperref stuff ***
+
+%theoremstyle{plain} --- default
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}{Corollary}[section]
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{prob}{Problem}[section]
+\newtheorem{conj}{Conjecture}[section]
+%\newtheorem{ass}{Assumption}[section]
+%\newtheorem{asses}{Assumptions}[section]
+
+\theoremstyle{definition}
+\newtheorem{defn}{Definition}[section]
+\newtheorem{ass}{Assumption}[section]
+\newtheorem{asss}{Assumptions}[section]
+\newtheorem{ax}{Axiom}[section]
+\newtheorem{con}{Construction}[section]
+\newtheorem{exmp}{Example}[section]
+\newtheorem{notn}{Notation}[section]
+\newtheorem{notns}{Notations}[section]
+\newtheorem{pro}{Property}[section]
+\newtheorem{quest}{Question}[section]
+\newtheorem{rem}{Remark}[section]
+\newtheorem{warn}{Warning}[section]
+\newtheorem{sch}{Scholium}[section]
+\newtheorem{obs}{Observation}[section]
+\newtheorem{conv}{Convention}[section]
+
+%%%% hack to get fullref working correctly
+\makeatletter
+\let\c@obs=\c@thm
+\let\c@cor=\c@thm
+\let\c@prop=\c@thm
+\let\c@lem=\c@thm
+\let\c@prob=\c@thm
+\let\c@con=\c@thm
+\let\c@conj=\c@thm
+\let\c@defn=\c@thm
+\let\c@notn=\c@thm
+\let\c@notns=\c@thm
+\let\c@exmp=\c@thm
+\let\c@ax=\c@thm
+\let\c@pro=\c@thm
+\let\c@ass=\c@thm
+\let\c@warn=\c@thm
+\let\c@rem=\c@thm
+\let\c@sch=\c@thm
+\let\c@equation\c@thm
+\numberwithin{equation}{section}
+\makeatother
+
+\bibliographystyle{plain}
+
+%--------Meta Data: Fill in your info------
 \title{Homotopy Groups of Configuration Spaces}
-\author{Yili Wen \& Soyoko Uranchimeg}
-\date{}
-% To do: don't differentiate between Artin and classical braid group. Instead, say that the Artin braid group defined as pi_1(F) has a presentation
+
+\author{Yili Wen and Soyoko Uranchimeg}
+
+\begin{comment}
+\date{DEADLINES: Draft AUGUST 14 and Final version AUGUST 28, 2024}
+\end{comment}
+
 \begin{document}
+
+
 \begin{abstract}
-Configuration spaces arise throughout topology and geometry, encoding the
-ways in which distinct points can move without collision. In this expository
-note, we study the ordered configuration space
+Configuration spaces arise throughout topology and geometry, encoding the ways in which
+distinct points can move without collision. In this expository note, we study the ordered
+configuration space
 \[
-F_{m,n}(M)=\{(p_1,\ldots,p_n)\in(M\setminus Q_m)^n:
-  p_i\ne p_j\text{ whenever }i\ne j\},
+F_{m,n}(M)=\{(p_1,\dots,p_n)\in (M - Q_m)^n \mid p_i\neq p_j \text{ for } i\neq j\},
 \]
-where $Q_m$ consists of $m$ fixed points in a connected manifold $M$
-without boundary and of dimension at least two. We explain a fundamental
-theorem of Fadell--Neuwirth in detail: the projection forgetting all but
-the first coordinate,
+where $Q_m$ consists of $m$ fixed points in a connected manifold $M$ without boundary and of dimension at least two. We explain in detail a fundamental theorem of Fadell and Neuwirth. The projection forgetting all but the first coordinate,
 \[
-\pi:F_{m,n}(M)\longrightarrow M\setminus Q_m,
+\pi:F_{m,n}(M)\longrightarrow M-Q_m,
 \]
-is a locally trivial fiber bundle with fiber $F_{m+1,n-1}(M)$. When
-$m\geq1$, we construct a section of $\pi$ and use the long exact
-sequence of homotopy groups, together with a splitting argument, to
-express the higher homotopy groups of $F_{m,n}(M)$ in terms of those of
-punctured manifolds $M\setminus Q_k$. Specializing to closed surfaces,
-we deduce that these configuration spaces are aspherical when $m\geq1$;
-for $m=0$, the same conclusion holds when $M$ is neither the sphere nor
-the real projective plane. These spaces are therefore $K(\pi,1)$ spaces,
-whose homotopy type is determined by their fundamental group. Finally,
-we relate configuration spaces in the plane to braids by showing that
-the classical braid group $\pi_1(F_{0,n}(\mathbb{R}^2)/S_n)$ is
-isomorphic to the Artin braid group, via path lifting for the covering
-$F_{0,n}(\mathbb{R}^2)\to F_{0,n}(\mathbb{R}^2)/S_n$ and a comparison
-of short exact sequences involving pure braids. This last identification
-uses Artin's presentation theorem.
+is a locally trivial fiber bundle with fiber \(F_{m+1,n-1}(M)\) for \(n>1\). When \(m\ge 1\), we construct
+a section of \(\pi\) and use the long exact sequence of homotopy groups (together with a
+splitting argument) to express higher homotopy groups of \(F_{m,n}(M)\) in terms of those of
+punctured manifolds \(M - Q_k\). Specializing to compact surfaces, we deduce
+that these configuration spaces are aspherical when \(m\ge1\). For \(m=0\), the same conclusion holds when the surface is neither the sphere nor the real projective plane. In these cases the configuration spaces are \(K(\pi,1)\) spaces, so their homotopy type is determined by their fundamental group. Finally, we relate configuration
+spaces in the plane to braids by showing that the classical braid group
+\(\pi_1\big(F_{0,n}(\mathbb{R}^2)/S_n\big)\) is isomorphic to the Artin braid group
+via path lifting for the covering \(F_{0,n}(\mathbb{R}^2)\to F_{0,n}(\mathbb{R}^2)/S_n\) and
+a comparison of short exact sequences involving pure braids.
+
+
 \end{abstract}
 
 \maketitle
+
 \tableofcontents
 
 \section{Introduction}
+Configuration spaces are central objects in topology with connections to braid groups, robotics, and algebraic geometry. This paper focuses on the configuration space of distinct ordered points on a manifold and explains a fundamental result of Fadell and Neuwirth \cite{Fadell}. For a compact surface with at least one puncture, the configuration space has trivial higher homotopy groups. This is also true for an unpunctured compact surface other than $S^2$ or $\mathbb{RP}^2$. In other words, these configuration spaces are aspherical, or $K(\pi,1)$ spaces. These spaces have the homotopy type of CW complexes, so their homotopy type is completely determined by their fundamental group \cite[Theorem~1B.8]{Hatcher}. This reduces the study of their homotopy type to the algebraic problem of understanding their fundamental group.
 
-Configuration spaces are central objects in topology, with connections to
-braid groups, robotics, and algebraic geometry. This paper focuses on the
-configuration space of distinct ordered points on a manifold and explains
-a fundamental result of Fadell and Neuwirth~\cite{Fadell}: configurations
-on a punctured closed surface have trivial higher homotopy groups. The
-same is true for an unpunctured closed surface other than $S^2$ or
-$\mathbb{R}P^2$.
-
-In other words, these configuration spaces are aspherical, or
-$K(\pi,1)$ spaces. For spaces of CW homotopy type, this means that their
-homotopy type is determined by their fundamental
-group~\cite[Theorem~1B.8]{Hatcher}. This result is both elegant and
-powerful, as it reduces the study of the homotopy type of these
-configuration spaces to the algebraic problem of understanding their
-fundamental group.
-
-Throughout the paper, a manifold is assumed to be Hausdorff, second
-countable, connected, and without boundary. In the configuration-space
-results, its dimension is at least two. A closed surface is a compact
-two-dimensional manifold without boundary. All maps between topological
-spaces are continuous, and $I=[0,1]$. We suppress basepoints when the
-choices are understood; the direct-sum isomorphisms below need not be
-canonical.
+Throughout, $I=[0,1]$. In the configuration-space results, $M$ is a connected, Hausdorff, second-countable manifold without boundary and of dimension at least two. We omit basepoints when the choices are understood.
 
 \section{Basic Group Theory Definitions}
 
-The definition of a group is assumed. We will define some basic terms
-and introduce some fundamental theorems in group theory;
-see~\cite{DummitFoote} for further background.
+The definition of a group is assumed. We will define some basic terms and introduce some fundamental theorems in group theory \cite{DummitFoote}.
+
 
 \begin{defn}[Orbit]
-Let $G$ be a group acting on a set $X$. The \emph{orbit} of an element
-$x\in X$ is
-\[
-\Orb(x)=G\cdot x=\{y\in X:y=g\cdot x\text{ for some }g\in G\}.
-\]
+    Let $G$ be a group acting on a set $X$. The \textit{orbit} of an element $x\in X$ is $\operatorname{Orb}(x):=G\cdot x=\{g\cdot x\mid g\in G\}$.
 \end{defn}
 
 \begin{defn}[Stabilizer]
-Let $G$ act on $X$. The \emph{stabilizer} of an element $x\in X$ is
-\[
-\Stab(x)=G_x=\{g\in G:g\cdot x=x\}.
-\]
+    Given a group $G$ acting on a set $X$, the \textit{stabilizer} of an element $x\in X$ is $\operatorname{Stab}(x):=G_x=\{g\in G\mid g\cdot x=x\}$.
+
 \end{defn}
 
 \begin{rem}
-The stabilizer is a subgroup of $G$: it contains the identity and is
-closed under products and inverses.
+It is easy to verify that $\operatorname{Stab}(x)$ is a subgroup of $G$.
 \end{rem}
 
 \begin{defn}[Index of a subgroup]
-If $H$ is a subgroup of $G$, its \emph{index} $[G:H]$ is the cardinality
-of the set $G/H$ of left cosets. The set of right cosets has the same
-cardinality. The coset set $G/H$ is a quotient group only when $H$ is normal.
+    Let $G$ be a group and $H$ a subgroup of $G$. The \textit{index} of $H$, denoted by $[G:H]$, is the cardinality of the set of left cosets $G/H$, or equivalently of the set of right cosets.
+
 \end{defn}
 
 \begin{thm}[Orbit--stabilizer theorem]
-Let $G$ be a group acting on a finite set $X$. For each $x\in X$,
-\[
-|\Orb(x)|=[G:\Stab(x)].
-\]
+    Let $G$ be a group acting on a set $X$, and let $x\in X$. Then
+    $$
+    |\operatorname{Orb}(x)|=[G:\operatorname{Stab}(x)].
+    $$
+
 \end{thm}
+It is sufficient to prove a stronger version of the theorem.
 
-It is sufficient to prove the following more general statement.
+\begin{thm}
+    Every transitive left action of $G$ on a nonempty set $A$ is isomorphic to left multiplication by $G$ on $G/H$, where $H=\operatorname{Stab}(a)$ for a chosen $a\in A$.
 
-\begin{thm}\label{thm:transitive-action}
-Every transitive left action of $G$ on a nonempty set $A$ is isomorphic
-to left multiplication of $G$ on $G/H$, where $H=\Stab(a)$ for a
-chosen $a\in A$.
 \end{thm}
 \begin{proof}
-Let $G$ act transitively on a nonempty set $A$. Fix $a\in A$, set
-$H=\Stab(a)$, and define
-\[
-\varphi:G/H\longrightarrow A,\qquad \varphi(gH)=g\cdot a.
-\]
-First, we check that $\varphi$ is well defined. If $g_1H=g_2H$, then
-$g_1h_1=g_2h_2$ for some $h_1,h_2\in H$. It follows that
-$g_1^{-1}g_2=h_1h_2^{-1}\in H$. By the definition of the stabilizer,
-$(g_1^{-1}g_2)\cdot a=a$, so $g_1\cdot a=g_2\cdot a$.
 
-To show that $\varphi$ is a bijection, define its inverse by
-\[
-\psi:A\longrightarrow G/H,\qquad \psi(g\cdot a)=gH.
-\]
-Every element of $A$ can be written as $g\cdot a$ because the action
-is transitive. If $g_1\cdot a=g_2\cdot a$, then
-$g_1^{-1}g_2\in H$, which implies $g_1H=g_2H$. Thus $\psi$ is also
-well defined. The maps $\varphi$ and $\psi$ are inverse to one another,
-and $\varphi$ respects the action of $G$.
+    Let $G$ be a group acting transitively on a nonempty set $A$. Let $a\in A$ and $H=\operatorname{Stab}(a)$. Define $\varphi:G/H\rightarrow A$ by $\varphi(gH)=ga$ for all $g\in G$. We claim that $\varphi$ is a bijection.
+
+    First, we check that $\varphi$ is well defined.
+
+    If $g_1 H = g_2 H$ for some $g_1, g_2\in G$, then $g_1 h_1=g_2 h_2$ for some $h_1,h_2\in H$. It follows that $g_1^{-1}g_2=h_1h_2^{-1}\in H$. By the definition of the stabilizer, $g_1^{-1}g_2a=a$, so $g_1a=g_2a$.
+
+    To show that $\varphi$ is bijective, we define its inverse $\psi:A\rightarrow G/H$ by sending $ga$ to $gH$. Every element of $A$ has this form because the action is transitive.
+
+    $\psi$ is well defined because if $g_1 a = g_2 a$ for some $g_1, g_2 \in G$, then $g_1^{-1} g_2 \in H$, which means that $g_1 H = g_2 H$.
+
+    The maps $\psi$ and $\varphi$ are inverses, so $\varphi$ is bijective. It respects the action since $\varphi(kgH)=kga=k\varphi(gH)$.
 \end{proof}
-
 \begin{proof}[Proof of the orbit--stabilizer theorem]
-Apply Theorem~\ref{thm:transitive-action} to the transitive action on $\Orb(x)$, taking
-$a=x$ and $H=\Stab(x)$. The bijection
-$G/\Stab(x)\cong\Orb(x)$ proves the theorem.
+    Apply the preceding theorem to the transitive action on $\operatorname{Orb}(x)$. The bijection $G/\operatorname{Stab}(x)\to\operatorname{Orb}(x)$ gives the result.
 \end{proof}
 
 \begin{defn}[Free group on $k$ generators]
-The \emph{free group on $k$ generators}, denoted by
+The free group on $k$ generators is the group
 \[
-F_k=\langle x_1,\ldots,x_k\rangle,
+F_k \;=\;\langle x_1,\dots,x_k\rangle
 \]
-consists of reduced words in $x_1^{\pm1},\ldots,x_k^{\pm1}$, with
-multiplication given by concatenation followed by cancellation.
-We take $F_0$ to be the trivial group.
+whose elements are reduced words in the symbols $x_1^{\pm1},\dots,x_k^{\pm1}$, with multiplication given by
+concatenation followed by cancellation.
 \end{defn}
 
-Equivalently, $F_k$ is characterized by its universal property: for any
-group $G$ and any elements $g_1,\ldots,g_k\in G$, there is a unique
-homomorphism
+Equivalently, $F_k$ is characterized by the following universal property.
+For any group $G$ and any elements $g_1,\dots,g_k\in G$, there exists a unique homomorphism
 \[
 \varphi:F_k\longrightarrow G
 \]
-such that $\varphi(x_i)=g_i$ for every $i=1,\ldots,k$.
+such that $\varphi(x_i)=g_i$ for all $i=1,\dots,k$.
+
 
 \section{Basic Algebraic Topology}
 
-We now introduce some basic definitions in algebraic topology. Standard
-references for this section are~\cite[Chapters~1 and~4]{Hatcher}
-and~\cite{May}.
+We now introduce some basic definitions in algebraic topology.
 
-Homotopy provides a tool to describe whether two maps can be continuously
-deformed into one another.
+Homotopy provides a way to describe when two maps can be deformed continuously into each other.
 
 \begin{defn}[Homotopy]
-Let $X$ and $Y$ be topological spaces. A \emph{homotopy} between two
-continuous maps $f,g:X\to Y$ is a continuous map $H:X\times I\to Y$
-satisfying $H(x,0)=f(x)$ and $H(x,1)=g(x)$ for every $x\in X$.
-The homotopy is \emph{relative to} $K\subseteq X$ if
-$H(k,t)=f(k)=g(k)$ for every $k\in K$ and $t\in I$.
+Let $X, Y$ be topological spaces.
+A homotopy between two continuous functions $f,g:X\rightarrow Y$ is a continuous function $H:X\times I\rightarrow Y$ such that $H(x,0)=f(x)$ and $H(x,1)=g(x)$ for all $x\in X$.
+
+Additionally, $f$ and $g$ are homotopic relative to $K\subseteq X$ if there exists a homotopy $H:X\times I\rightarrow Y$ between them such that $H(k,t)=f(k)=g(k)$ for all $k\in K$ and $t\in I$.
+
+\begin{comment}
+A homotopy of paths in $X$ is a family $f_t: I \rightarrow X, 0\leq t\leq 1,$ such that 
+
+1) The endpoints $f_t(0) = x_0$ and $f_t(1) = x_1$ for all $t$.
+
+2) The association map $F: I\times I \rightarrow X$ defined by $F(s, t) = f_t(s)$ is continuous.
+
+If two paths $f_0, f_1$ can be connected by a homotopy $f_t$, then the two paths are homotopic.
+
+\end{comment}
 \end{defn}
 
-To organize such deformation classes into algebraic objects, we introduce
-homotopy groups.
+To study these deformation classes for maps from spheres, we introduce the homotopy groups.
 
-\begin{defn}[Homotopy groups]
-For a based space $(X,x_0)$ and an integer $r\geq1$, the \emph{$r$th
-homotopy group} is
-\[
-\pi_r(X,x_0)=[(S^r,*),(X,x_0)]_*,
-\]
-the set of based maps modulo based homotopy, equipped with its usual
-concatenation operation. The group $\pi_1(X,x_0)$ is the
-\emph{fundamental group}; the groups $\pi_r(X,x_0)$ are abelian for
-$r\geq2$. The notation $\pi_0(X)$ denotes the set of path components,
-which is generally not a group.
+\begin{defn}[Homotopy group]
+    Let $X$ be a based space. For $n\geq 1$, define
+    $$
+    \pi_n(X)=\pi_n(X,*)=[S^n,X]_* ,
+    $$
+    the set of based homotopy classes of based maps $S^n\rightarrow X$. We call $\pi_1(X)$ the fundamental group and $\pi_i(X)$ the $i$th homotopy group for $i\geq2$. We also write $\pi_0(X)$ for the pointed set of path components.
 \end{defn}
 
-We also use the equivalent description of $\pi_r(X,x_0)$ by maps
-$(I^r,\partial I^r)\to(X,x_0)$, since $I^r/\partial I^r$ is homeomorphic
-to $S^r$.
+We will also use the description $S^n\cong I^n/\partial I^n$. A based map from $S^n$ to $X$ can thus be represented by a map from $I^n$ that sends its boundary to the basepoint.
 
-\begin{defn}[Aspherical space]
-A path-connected space $X$ is \emph{aspherical} if
-$\pi_r(X,x_0)=0$ for every $r\geq2$.
+\begin{defn}[Aspherical]
+    A path-connected space $X$ is aspherical if its higher homotopy groups are trivial, i.e., $\pi_i(X)=0$ for all $i\geq2$.
 \end{defn}
 
-Exact sequences provide another tool for computing the homotopy groups
-of spaces.
+Exact sequences provide another tool for computing homotopy groups.
 
 \begin{defn}[Exact sequence]
-A sequence of groups and homomorphisms
-\[
-G_1\xrightarrow{f_1}G_2\xrightarrow{f_2}\cdots
-\xrightarrow{f_{k-1}}G_k
-\]
-is \emph{exact} at $G_j$ if $\im(f_{j-1})=\ker(f_j)$, for
-$2\leq j\leq k-1$. It is exact if this holds at every intermediate
-term. A \emph{short exact sequence} is an exact sequence
-\[
-1\longrightarrow A\xrightarrow{i}B\xrightarrow{p}C\longrightarrow1.
-\]
-Thus $i$ is injective, $p$ is surjective, and $\im(i)=\ker(p)$.
-For abelian groups written additively, we use $0$ in place of $1$.
+    An exact sequence is a chain of groups $G_i$ and homomorphisms
+    $$
+G_1 \xrightarrow{f_1} G_2 \xrightarrow{f_2} \cdots \xrightarrow{f_{n-1}} G_n
+    $$ such that $\im(f_k)=\ker(f_{k+1})$ for $1\leq k\leq n-2$.
 \end{defn}
+
 
 \begin{defn}[Covering map]
-A \emph{covering map} is a surjective map $p:Y\to X$ such that each
-$x\in X$ has an open neighborhood $U$ for which $p^{-1}(U)$ is a
-disjoint union of open sets, each mapped homeomorphically onto $U$ by
-$p$. Such a neighborhood is \emph{evenly covered}.
-\end{defn}
+    Let $X,Y$ be topological spaces. A covering map is a continuous surjection $p:Y\rightarrow X$ with the property that each point of $X$ has an open neighborhood $N$ such that $p^{-1}(N)$ is a disjoint union of open sets, each of which is mapped homeomorphically by $p$ onto $N$. Such a map is called a \textit{covering} of $X$.
 
+    We say $N$ is \textit{evenly covered} by $p$.
+
+\begin{comment}
+(from Fulton)
+\end{comment}
+
+\end{defn}
 \begin{rem}
-A covering is \emph{trivial} if the entire space $X$ is evenly covered.
-Equivalently, it is isomorphic over $X$ to the projection $X\times T\to X$,
-where $T$ has the discrete topology. Thus every covering is locally trivial.
+    A covering is called \textit{trivial} if we can take $N$ to be $X$ in the definition of a covering map.
+
+    Equivalently, a covering is \textit{trivial} if it is isomorphic to the projection of a product $X\times T$ onto $X$, where $T$ has the discrete topology. Therefore every covering is locally trivial.
 \end{rem}
 
 \begin{defn}[Universal cover]
-A \emph{universal cover} of a path-connected space $X$ is a covering
-$p:\widetilde X\to X$ with $\widetilde X$ simply connected. A
-path-connected, locally path-connected, semilocally simply connected
-space admits a universal cover. In particular, every connected manifold
-does~\cite[Section~1.3]{Hatcher}.
-\end{defn}
+    The universal cover of a connected topological space $X$ is a simply connected space $Y$ with a map $f: Y \rightarrow X$ that is a covering map. 
 
+\begin{comment}
+    from Wolfram mathworld
+\end{comment}
+
+\end{defn}
 \begin{rem}
-If $X$ is simply connected, then the identity map $X\to X$ makes $X$
-its own universal cover.
+    If $X$ is path connected and has trivial fundamental group, then it is simply connected and is its own universal cover.
 \end{rem}
 
-The following lifting results are standard;
-see~\cite[Propositions~1.30 and~1.34]{Hatcher}.
-
-\begin{thm}[Uniqueness of path lifting]\label{thm:unique-lifts}
-Let $p:Y\to X$ be a covering map and let $Z$ be connected. Suppose
-$\widetilde f_1,\widetilde f_2:Z\to Y$ satisfy
-$p\circ\widetilde f_1=p\circ\widetilde f_2$. If the two lifts agree
-at one point of $Z$, then they agree everywhere. In particular, a path
-in $X$ has at most one lift to $Y$ with a prescribed starting point.
+\begin{thm}\label{thm:cover-higher}
+If $p:Y\rightarrow X$ is a universal cover, then $p_*:\pi_i(Y)\rightarrow\pi_i(X)$ is an isomorphism for all $i\geq2$.
 \end{thm}
 \begin{proof}
-The idea is to use connectedness: the two lifts cannot agree on one
-part of $Z$ and disagree on another if both parts are open. Let
-\[
-A=\{z\in Z:\widetilde f_1(z)=\widetilde f_2(z)\}.
-\]
-By hypothesis, $A$ is nonempty. We show that both $A$ and
-$Z\setminus A$ are open.
+    By the long exact sequence of a fibration (Theorem~\ref{thm:les}), we have
+    $$
+    \cdots \rightarrow \pi_i(F) \rightarrow \pi_i(Y) \rightarrow \pi_i(X) \rightarrow \pi_{i-1}(F) \rightarrow \cdots
+    $$
 
-First, let $w\in A$. Choose an evenly covered neighborhood $N$ of
-$p(\widetilde f_1(w))=p(\widetilde f_2(w))$, and write
-$p^{-1}(N)$ as a disjoint union of open sheets $N_\alpha$, each
-mapped homeomorphically onto $N$ by $p$. The common value of the
-two lifts at $w$ lies in one sheet, say $N_\alpha$. By continuity,
-\[
-V=\widetilde f_1^{-1}(N_\alpha)
-  \cap\widetilde f_2^{-1}(N_\alpha)
-\]
-is an open neighborhood of $w$. On $V$, both lifts take values in
-$N_\alpha$ and have the same image under $p$. Since $p$ is
-injective on this sheet, they agree on $V$. Thus $V\subseteq A$,
-and $A$ is open.
+    Since $p$ is a covering map, the fiber $F$ is discrete. Every based map from a connected sphere into $F$ is constant, so $\pi_j(F)=0$ for $j\geq1$.
 
-Now let $w\in Z\setminus A$ and choose an evenly covered
-neighborhood $N$ of $p(\widetilde f_1(w))=p(\widetilde f_2(w))$.
-The two lifts
-must lie in different sheets $N_\alpha$ and $N_\beta$ at $w$;
-otherwise, injectivity of $p$ on a single sheet would force them
-to agree. The set
-\[
-V=\widetilde f_1^{-1}(N_\alpha)
-  \cap\widetilde f_2^{-1}(N_\beta)
-\]
-is again an open neighborhood of $w$. Since the sheets are disjoint,
-the lifts disagree throughout $V$. Hence $Z\setminus A$ is open.
-
-The set $A$ is therefore nonempty, open, and closed in the connected
-space $Z$, so $A=Z$. Taking $Z=I$ gives uniqueness of a path lift
-once its starting point is fixed.
+    For $i\geq2$, both groups adjacent to $\pi_i(Y)\rightarrow\pi_i(X)$ are therefore trivial. By exactness, the map is injective and surjective.
 \end{proof}
 
-\begin{thm}[Path lifting]\label{thm:path-lifting}
-Let $p:Y\to X$ be a covering map, let $\gamma:I\to X$ be a path,
-and choose $y_0\in p^{-1}(\gamma(0))$. There is a unique path
-$\widetilde\gamma:I\to Y$ satisfying
-\[
-\widetilde\gamma(0)=y_0,\qquad p\circ\widetilde\gamma=\gamma.
-\]
+\begin{thm}[Path lifting]
+Let $p:Y\rightarrow X$ be a covering, and let $\gamma:[a,b]\rightarrow X$ be a continuous path. Let $y\in Y$ satisfy $p(y)=\gamma(a)$. Then there exists a unique path $\tilde\gamma:[a,b]\rightarrow Y$ such that $\tilde\gamma(a)=y$ and $p\circ\tilde\gamma=\gamma$.
 \end{thm}
+
 \begin{proof}
-The idea is to lift the path little by little. If the covering is
-trivial, choose the sheet containing $y_0$ and compose $\gamma$ with
-the inverse of the homeomorphism from that sheet to $X$.
+    The idea of the construction is to lift the path little by little.
 
-For a general covering, compactness of $I$ gives a subdivision
-$0=t_0<t_1<\cdots<t_k=1$ such that each
-$\gamma([t_{j-1},t_j])$ lies in an evenly covered neighborhood.
-Lift the first segment using the sheet containing $y_0$. Then lift
-each successive segment using the sheet containing the endpoint of
-the preceding lift. These lifts agree at the subdivision points, so
-the pasting lemma gives a continuous path $\widetilde\gamma:I\to Y$.
+    If $p$ is a trivial cover, lift $\gamma$ by composing it with the inverse of $p$ on the sheet containing $y$. For a general covering, apply the Lebesgue number lemma to the inverse images under $\gamma$ of evenly covered neighborhoods. This gives a subdivision $a=t_0<\cdots<t_k=b$ such that each $\gamma([t_{j-1},t_j])$ lies in one such neighborhood. Lift the first segment using the sheet containing $y$, then lift each successive segment using the sheet containing the previous endpoint. The lifts agree at the subdivision points, so the pasting lemma gives a continuous lift of $\gamma$.
 
-Finally, apply Theorem~\ref{thm:unique-lifts} with $Z=I$. Since
-$I$ is connected, any two lifts with the prescribed starting point
-agree at $0$ and therefore agree on all of $I$.
-\end{proof}
+    Uniqueness follows from a more general observation. Let $Z$ be a connected space, and suppose $\tilde f_1,\tilde f_2:Z\rightarrow Y$ are continuous maps such that $p\circ\tilde f_1=p\circ\tilde f_2$. If $\tilde f_1$ and $\tilde f_2$ agree at one point, then they agree everywhere.
 
-\begin{rem}\label{rem:cover-lifting}
-Coverings also have the homotopy lifting property. In particular, a
-homotopy of paths relative to their endpoints lifts to a homotopy
-relative to endpoints once an initial lift is fixed. See
-\cite[Proposition~1.30]{Hatcher}.
-\end{rem}
+    Since $Z$ is connected, it is sufficient to show that the sets on which the two maps agree and disagree are both open. Let $w\in Z$, and take an evenly covered neighborhood $N$ of $p(\tilde f_1(w))$. If $\tilde f_1(w)=\tilde f_2(w)$, continuity gives a neighborhood $V$ of $w$ that both maps send into the same sheet over $N$. Since $p$ is injective on this sheet, the two maps agree on $V$.
 
-\begin{thm}\label{thm:cover-homotopy}
-If $p:(Y,y_0)\to(X,x_0)$ is a universal cover, then
-\[
-p_*:\pi_r(Y,y_0)\longrightarrow\pi_r(X,x_0)
-\]
-is an isomorphism for every $r\geq2$.
-\end{thm}
-\begin{proof}
-We use the long exact sequence of a fibration, stated in
-Theorem~\ref{thm:les} below. A covering map has the homotopy lifting
-property and has discrete fiber $F$, so the relevant part of the sequence is
-\[
-\pi_r(F)\longrightarrow\pi_r(Y)\xrightarrow{p_*}\pi_r(X)
-\longrightarrow\pi_{r-1}(F).
-\]
-Every based map from a connected sphere into the discrete fiber is
-constant. Thus $\pi_j(F)=0$ for $j\geq1$. For $r\geq2$, the
-groups on both ends of the displayed sequence vanish. Exactness
-therefore makes $p_*$ both injective and surjective, proving the
-claim; see also~\cite[Proposition~4.1]{Hatcher}.
-\end{proof}
+    Similarly, if the two lifts disagree at $w$, their values lie in different sheets over $N$. They continue to lie in those disjoint sheets on a neighborhood of $w$. This proves the observation. Taking $Z=[a,b]$ gives uniqueness of the path lift.
 
-\begin{defn}[Locally trivial fiber bundle]
-A map $p:E\to B$ is a \emph{locally trivial fiber bundle with fiber
-$F$} if each $b\in B$ has an open neighborhood $U$ and a homeomorphism
-$\varphi_U:U\times F\to p^{-1}(U)$ such that the following diagram
-commutes:
-\[
-\begin{tikzcd}
-U\times F\arrow[r,"\varphi_U"]\arrow[dr,"\operatorname{pr}_1"']
-  &p^{-1}(U)\arrow[d,"p"]\\
-  &U.
-\end{tikzcd}
-\]
+    \end{proof}
+
+\begin{defn}[Locally trivial bundle]
+    A map $p:E\rightarrow B$ is a locally trivial bundle with fiber $F$ if every point $b\in B$ has an open neighborhood $U$ and a homeomorphism $\varphi_U:U\times F\rightarrow p^{-1}(U)$ such that the following diagram commutes.
+
+        \[
+    \begin{tikzcd}
+    U \times F \arrow[r, "\varphi_U"] \arrow[dr, "\operatorname{pr}_1"'] &
+    p^{-1}(U) \arrow[d, "p"] \\
+    & U
+    \end{tikzcd}
+    \]
+
+
+\begin{comment}
+    (from aguilar pdf 157)
+\end{comment}
 \end{defn}
 
+
 \begin{rem}
-A covering map over a connected base is a special case of a locally
-trivial fiber bundle, with discrete fiber.
+    A covering map over a connected base is a special case of a fiber bundle, with discrete fiber.
 \end{rem}
 
 \begin{defn}[Section]
-A \emph{section} of a map $p:E\to B$ is a map $s:B\to E$ such
-that $p\circ s=\operatorname{id}_B$.
+    Let $p:E\rightarrow B$ be a fibration. A section of $p$ is a continuous map $s:B\rightarrow E$ such that $(p\circ s)(b)=b$ for all $b\in B$.
 \end{defn}
 
 \begin{defn}[Homotopy lifting property]
-A map $p:E\to B$ has the \emph{homotopy lifting property with respect
-to $X$} if, for every $H:X\times I\to B$ and $f:X\to E$ satisfying
-$p\circ f=H(-,0)$, there is a map $\widetilde H:X\times I\to E$
-such that $p\circ\widetilde H=H$ and $\widetilde H(-,0)=f$.
-Equivalently, a lift exists in every diagram
-\[
-\begin{tikzcd}
-X\times\{0\}\arrow[r,"f"]\arrow[d,hook]
-  &E\arrow[d,"p"]\\
-X\times I\arrow[r,"H"']\arrow[ur,dashed,"\widetilde H"]&B.
-\end{tikzcd}
-\]
-\end{defn}
+    A map $p:E\rightarrow B$ satisfies the \textit{homotopy lifting property} with respect to a space $Z$ if the following lift exists for every homotopy $g:Z\times I\rightarrow B$ and every continuous map $f:Z\times\{0\}\rightarrow E$ with $p\circ f=g|_{Z\times\{0\}}$.
 
-We say that $\widetilde H$ \emph{lifts} $H$ and \emph{extends} $f$.
+        \[
+    \begin{tikzcd}
+    Z\times\{0\} \arrow[r, "f"] \arrow[d, hook] & E \arrow[d, "p"] \\
+    Z\times I \arrow[r, "g"'] \arrow[ur, dashed, "h"] & B
+    \end{tikzcd}
+    \]
+
+\end{defn}
+We say that $h$ lifts $g$ and extends $f$.
 
 \begin{defn}[Serre fibration]
-A map $p:E\to B$ is a \emph{Serre fibration} if it has the homotopy
-lifting property for $X=I^r$ for every $r\geq0$. Equivalently, it
-has the lifting property for the inclusions
-$I^r\times\{0\}\hookrightarrow I^r\times I$.
+    A map $p:E\rightarrow B$ is a \textit{Serre fibration} if it satisfies the homotopy lifting property with respect to $I^n$ for every $n\geq0$.
+
 \end{defn}
 
-\begin{thm}\label{thm:bundle-serre}
-A locally trivial fiber bundle $p:E\to B$ has the homotopy lifting
-property with respect to every cube $I^r$ and is thus a Serre fibration.
+\begin{thm}
+    A fiber bundle $p:E\rightarrow B$ satisfies the homotopy lifting property with respect to each cube and is thus a Serre fibration.
 \end{thm}
 \begin{proof}
-For convenience, write $X=I^r\times I$ and $A=I^r\times\{0\}$,
-and let $i:A\hookrightarrow X$ be the inclusion. Suppose we are given
-maps $f:X\to B$ and $g:A\to E$ with $p\circ g=f\circ i$.
-We want to construct a map $L:X\to E$ that lifts $f$ and extends $g$.
+    For convenience, write $X=I^n\times I$ and $A=I^n\times\{0\}$, and let $i:A\hookrightarrow X$ be the inclusion. Suppose $f:X\rightarrow B$ and $g:A\rightarrow E$ satisfy $p\circ g=f\circ i$.
 
-Consider the pullback bundle
-\[
-f^*E=\{(x,e)\in X\times E:f(x)=p(e)\},
-\qquad q:f^*E\longrightarrow X,
-\quad q(x,e)=x.
-\]
-Pulling back local trivializations of $p$ shows that $q$ is a locally
-trivial bundle with the same fiber $F$. The map $g$ determines a
-section over $A$,
-\[
-s_A:A\longrightarrow f^*E,\qquad s_A(a)=(a,g(a)),
-\]
-because $f(a)=p(g(a))$ and $q(s_A(a))=a$.
+    Define $f^*E=\{(x,e)\in X\times E\mid f(x)=p(e)\}$ and let $q:f^*E\rightarrow X$ be projection onto the first coordinate. Pulling back the local trivializations of $p$ shows that $q$ is a fiber bundle with fiber $F$.
 
-We now extend $s_A$ to a section over $X$. The space $X$ is a
-contractible CW complex, so the pullback bundle
-is trivial~\cite[Corollary~5.8]{Hutchings}. Under a chosen
-trivialization $f^*E\cong X\times F$, the section $s_A$ corresponds
-to a map $u_A:A\to F$. Collapsing the last interval to $\{0\}$ gives
-the retraction
-\[
-\gamma:X\longrightarrow A,\qquad \gamma(x,t)=(x,0),
-\]
-which extends this map to $u=u_A\circ\gamma:X\to F$. The map
-$x\mapsto(x,u(x))$ then gives a section $s:X\to f^*E$ extending
-$s_A$. Composing $s$ with the projection $f^*E\to E$ gives the
-desired lift $L$, with
-\[
-p\circ L=f,\qquad L|_A=g.
-\]
-Thus $p$ is a Serre fibration. An alternative proof using local
-trivializations directly is given in~\cite[Proposition~4.48]{Hatcher}.
+    The map $g$ gives a section over $A$ by $s_A(a)=(a,g(a))$, since $q(s_A(a))=a$. We want to extend $s_A$ to a section $s:X\rightarrow f^*E$ and then compose it with projection onto $E$.
+
+    By the bundle homotopy theorem, a fiber bundle over a contractible compact Hausdorff base is trivial \cite[Corollary~2.4.4]{Weiss}. Applying this to the cube $X$, choose a bundle isomorphism $f^*E\cong X\times F$. In this trivialization, $s_A$ corresponds to a map $\phi_A:A\rightarrow F$.
+
+    The retraction $r:X\rightarrow A$ given by $r(u,t)=(u,0)$ lets us extend $\phi_A$ to $\phi=\phi_A\circ r:X\rightarrow F$. This map corresponds to the desired section $s:X\rightarrow f^*E$. Composing $s$ with projection onto $E$ gives a map $L:X\rightarrow E$ such that $p\circ L=f$ and $L|_A=g$.
 \end{proof}
 
+
 \begin{defn}[Eilenberg--MacLane space]
-A path-connected space of CW homotopy type is an
-\emph{Eilenberg--MacLane space of type $K(G,r)$} if
-$\pi_r(X)\cong G$ and all other positive-dimensional homotopy groups
-vanish. Here $r\geq1$, and $G$ must be abelian if $r\geq2$.
-In particular, an aspherical space of CW homotopy type is a
-$K(\pi_1(X),1)$.
+    Let $G$ be a group and $n$ a positive integer. A path-connected topological space $X$ is called an Eilenberg--MacLane space of type $K(G,n)$ if $\pi_n(X)$ is isomorphic to $G$ and all its other positive-degree homotopy groups are trivial.
 \end{defn}
 
-We will show that configuration spaces of certain manifolds are
-Eilenberg--MacLane spaces.
+We will show that certain configuration spaces are Eilenberg--MacLane spaces.
 
 \section{Configuration Spaces}
-
-In this section, we define the configuration space. Intuitively, a
-configuration space can be thought of as a space of objects whose
-positions are distinct.
+Intuitively, a configuration space records the positions of points that are required to be distinct.
 
 \begin{defn}[Configuration space]
-Let $M$ be a manifold and fix $m$ distinct points
-$Q_m=\{q_1,\ldots,q_m\}$, with
-$Q_0=\varnothing$. For $n\geq1$, the \emph{ordered configuration
-space} of $n$ points in $M\setminus Q_m$ is
-\[
-F_{m,n}(M)=\{(p_1,\ldots,p_n)\in(M\setminus Q_m)^n:
-  p_i\ne p_j\text{ for }i\ne j\},
-\]
-with the subspace topology. We write $F_{m,n}$ when $M$ is clear
-and set $F_{m,0}(M)$ equal to a point.
+    Let $m\geq0$, and fix a set $Q_m=\{q_1,\ldots,q_m\}$ of $m$ distinct points in $M$, with $Q_0=\varnothing$. For $n\geq1$, the ordered configuration space is the subspace
+    \[
+    F_{m,n}(M)=\{(p_1,\ldots,p_n)\in(M-Q_m)^n\mid p_i\neq p_j\text{ for }i\neq j\}.
+    \]
+    For simplicity, we write $F_{m,n}$ when there is no ambiguity.
 \end{defn}
 
-We choose the sets $Q_m$ successively, so
-$Q_{m+1}=Q_m\cup\{q_{m+1}\}$.
+\begin{exmp}
+    $F_{0,2}(\bbR^2)\cong\bbR^3\times S^1$.
 
-\begin{exmp}\label{exmp:two-points}
-For two points in the plane, there is a homeomorphism
-\[
-F_{0,2}(\mathbb{R}^2)\cong\mathbb{R}^3\times S^1.
-\]
-It is given by
-\[
-(x,y)\longmapsto
-\left(x_1,x_2,\log\|y-x\|,\frac{y-x}{\|y-x\|}\right).
-\]
-The inverse sends $(a,b,t,u)$ to $((a,b),(a,b)+e^t u)$.
-The intuition is that, once the first point $x$ is fixed, the second
-point can move in $\mathbb{R}^2\setminus\{x\}$, which is homeomorphic
-to $\mathbb{R}\times S^1$. The first two real coordinates record
-$x$, the third records the logarithm of the nonzero distance between
-$x$ and $y$, and the circle coordinate records the direction from
-$x$ to $y$.
+    Let $x,y\in\bbR^2$ with $x\neq y$.
+    The homeomorphism is given by $f:F_{0,2}(\bbR^2)\rightarrow\bbR^3\times S^1$ with
+    \[
+    f(x,y)=\left(x_1,x_2,\ln|y-x|,\frac{y-x}{|y-x|}\right).
+    \]
+    Its inverse sends $(u_1,u_2,t,v)$ to $(u,u+e^t v)$, where $u=(u_1,u_2)$.
+
+    The idea of this map is that once we fix the first point $x\in\bbR^2$, the second point ranges over $\bbR^2-\{x\}$, which is homeomorphic to $\bbR\times S^1$. In the image of $f$, the first two coordinates record $x$, the third records the logarithm of the distance between $x$ and $y$, and the last records the direction from $x$ to $y$.
 \end{exmp}
+
 
 \section{The Main Theorem}
 
-Higher homotopy groups are generally hard to compute, even for a
-simple space like a sphere. Luckily, we can use a fibration to connect
-the homotopy groups of a space to those of its fiber and base, which
-can make them easier to calculate.
+Higher homotopy groups are generally hard to compute, even for a space as familiar as a sphere. Luckily, we can use a fibration to relate the homotopy groups of a space to those of its fiber and base, which can make them easier to calculate.
 
-One key observation about configuration spaces is the following
-fibration, due to Fadell and Neuwirth~\cite[Theorem~1]{Fadell}.
+One key observation about configuration spaces is the following fibration of Fadell and Neuwirth \cite[Theorem~1]{Fadell}.
 
-\begin{thm}[Fadell--Neuwirth]\label{thm:fadell-neuwirth}
-Let $\pi:F_{m,n}(M)\to M\setminus Q_m$ be the projection
-\[
-\pi(p_1,\ldots,p_n)=p_1,
-\]
-where $m\geq0$ and $n>1$. Then $\pi$ is a locally trivial fiber
-bundle with fiber $F_{m+1,n-1}(M)$.
+\begin{thm} \label{thm:fadell-neuwirth}
+    Let $\pi:F_{m,n}\rightarrow M-Q_m$ be the projection given by $\pi(p_1,\ldots,p_n)=p_1$, where $n>1$. Then $\pi$ is a locally trivial fiber bundle with fiber $F_{m+1,n-1}$.
 \end{thm}
+
 \begin{proof}
-Let $x_0\in M\setminus Q_m$. Pick
-$q_{m+1}\in M\setminus Q_m$, and write
-$Q_{m+1}=Q_m\cup\{q_{m+1}\}$.
+    Let $x_0\in M-Q_m$. Pick $q_{m+1}\in M-Q_m$ and set $Q_{m+1}=Q_m\cup\{q_{m+1}\}$. We want a homeomorphism $\alpha:M\rightarrow M$ that maps $q_{m+1}$ to $x_0$ and fixes $Q_m$. We first describe how to move a point within a coordinate ball.
 
-Now, we want a homeomorphism $\alpha:M\to M$ that maps
-$q_{m+1}$ to $x_0$ and fixes $Q_m$. Such a map is obtained by
-composing local coordinate homeomorphisms along a path from
-$q_{m+1}$ to $x_0$ in $M\setminus Q_m$. Since $\alpha$ is
-injective, the only point mapped to $x_0$ is $q_{m+1}$. We focus
-on a ball $U$ containing $x_0$ whose closure
-$\overline U$ is a closed ball disjoint from $Q_m$.
+    Choose a neighborhood $U$ centered at $x_0$ whose closure is a closed coordinate ball disjoint from $Q_m$. In these coordinates let $x_0=0$ and let $U$ have radius one. For $x\in U$, define a map $h_x:\overline U\rightarrow\overline U$ by
+    \[
+    h_x(ru)=(1-r)x+ru,\qquad 0\leq r\leq1,\quad \|u\|=1.
+    \]
+    This map sends the segment from $0$ to $u$ linearly onto the segment from $x$ to $u$. Each ray from $x$ meets the boundary in exactly one point, so $h_x$ is a bijection. The formula $h_x(y)=(1-\|y\|)x+y$ shows joint continuity in $x$ and $y$. On each compact closed ball $K\subset U$, the map $(x,y)\mapsto(x,h_x(y))$ is a continuous bijection of $K\times\overline U$ onto itself, hence a homeomorphism. It follows that $\theta_x=h_x^{-1}$ also depends continuously on $(x,y)$.
 
-With this auxiliary map, we can show that $\pi$ is a locally
-trivial fiber bundle by choosing a continuous map
-$\theta:U\times\overline U\to\overline U$, as in
-\cite[proof of Theorem~1]{Fadell}, such that:
-\begin{enumerate}
-\item $\theta(x,x)=x_0$ for every $x\in U$;
-\item each $\theta_x:=\theta(x,-)$ is a homeomorphism of
-$\overline U$ that fixes $\partial U$.
-\end{enumerate}
-The first property moves $x$ back to the fixed point $x_0$, and
-the second allows us to extend these homeomorphisms to the whole
-manifold.
+    We now have $\theta_x(x)=x_0$, and both $h_x$ and $\theta_x$ fix $\partial U$. Extend them to $M$ by the identity outside $U$. The definitions agree on $\partial U$, so the pasting lemma gives continuous families of mutually inverse homeomorphisms of $M$ fixing $Q_m$.
 
-We extend the family globally to $\theta:U\times M\to M$ by
-setting $\theta(x,y)=y$ for $y\notin\overline U$. The extension
-is continuous: $M=U^c\cup\overline U$, and the definitions on
-these two closed sets agree on $\partial U$. Thus the pasting
-lemma applies, also with the parameter $x\in U$. Since
-$\overline U$ is compact, the inverse family is jointly
-continuous on $U\times\overline U$; the same pasting argument
-extends it continuously to $U\times M$. Hence each extended
-$\theta_x$ is a homeomorphism of $M$.
+    The same construction gives the homeomorphism $\alpha$ above. Indeed, $M-Q_m$ is path connected since $M$ is connected and has dimension at least two. Subdivide a path from $q_{m+1}$ to $x_0$ into finitely many pieces, each lying in a coordinate ball disjoint from $Q_m$. Within each ball, $h_bh_a^{-1}$ moves the initial point $a$ of the piece to its final point $b$. Composing these homeomorphisms gives $\alpha$.
 
-Define the local trivialization and its inverse by
-\[
-\begin{aligned}
-\varphi(x,(p_2,\ldots,p_n))
-  &=(x,\theta_x^{-1}\alpha(p_2),\ldots,
-       \theta_x^{-1}\alpha(p_n)),\\
-\varphi^{-1}(x,p_2,\ldots,p_n)
-  &=(x,(\alpha^{-1}\theta_x(p_2),\ldots,
-        \alpha^{-1}\theta_x(p_n))).
-\end{aligned}
-\]
-They fit into the commutative diagram
-\[
-\begin{tikzcd}
-U\times F_{m+1,n-1}(M)
-  \arrow[r,"\varphi"]\arrow[dr,"\operatorname{pr}_1"']
-  &\pi^{-1}(U)\arrow[d,"\pi"]\\
-  &U.
-\end{tikzcd}
-\]
-To check that $\varphi$ is well defined, note that
-$p_j\ne q_{m+1}$ implies $\alpha(p_j)\ne x_0$. Since
-$\theta_x(x)=x_0$, it follows that
-$\theta_x^{-1}\alpha(p_j)\ne x$. The remaining coordinates
-are distinct because $\theta_x^{-1}\alpha$ is injective, and
-they avoid $Q_m$ because both homeomorphisms fix $Q_m$.
+    With these auxiliary maps, define $\varphi:U\times F_{m+1,n-1}\rightarrow\pi^{-1}(U)$ so that the following diagram commutes.
 
-Conversely, if $(x,p_2,\ldots,p_n)\in\pi^{-1}(U)$, then
-$p_j\ne x$ implies $\theta_x(p_j)\ne x_0$, so
-$\alpha^{-1}\theta_x(p_j)\ne q_{m+1}$. The same injectivity
-argument preserves distinctness and avoids the other punctures.
-The displayed maps are inverse to one another. They are continuous
-by the joint continuity already established, and
-$\pi\circ\varphi=\operatorname{pr}_1$. Thus $\varphi$ is a
-local trivialization with the required fiber.
+    \[
+    \begin{tikzcd}
+    U\times F_{m+1,n-1} \arrow[r, "\varphi"] \arrow[dr, "\operatorname{pr}_1"']
+    & \pi^{-1}(U) \arrow[d, "\pi"] \\
+    & U
+    \end{tikzcd}
+    \]
+
+    \begin{align*}
+    \varphi(x,(p_2,\ldots,p_n)) &=
+      (x,\theta_x^{-1}\alpha(p_2),\ldots,\theta_x^{-1}\alpha(p_n)),\\
+    \varphi^{-1}(x,p_2,\ldots,p_n) &=
+      (x,(\alpha^{-1}\theta_x(p_2),\ldots,\alpha^{-1}\theta_x(p_n))).
+    \end{align*}
+
+    The coordinates of the image of $\varphi$ are distinct. Indeed, $\alpha(p_j)\neq x_0$ for $j\geq2$, so $\theta_x^{-1}\alpha(p_j)\neq x$. The remaining coordinates stay distinct because $\theta_x^{-1}\alpha$ is injective, and they avoid $Q_m$ because this homeomorphism fixes $Q_m$.
+
+    Similarly, if $(x,p_2,\ldots,p_n)\in\pi^{-1}(U)$, then $\theta_x(p_j)\neq x_0$, so $\alpha^{-1}\theta_x(p_j)\neq q_{m+1}$. This gives a point of $U\times F_{m+1,n-1}$. The two displayed maps are inverse to one another and continuous by the joint continuity above. Thus $\varphi$ is the required local trivialization.
+
 \end{proof}
-
-The same construction in disjoint coordinate neighborhoods proves
-the more general form of the theorem: for $1\leq r<n$, forgetting
-the last $n-r$ points gives a locally trivial bundle
-\[
-F_{m,n}(M)\longrightarrow F_{m,r}(M)
-\]
-with fiber $F_{m+r,n-r}(M)$. Apply the local homeomorphisms in the
-$r$ disjoint neighborhoods simultaneously.
 
 \begin{lem}\label{lem:section}
-If $m\geq1$, $\pi$ admits a section.
+    If $m\geq1$, the projection $\pi$ admits a section.
 \end{lem}
+
 \begin{proof}
-The idea of the proof is to keep the first coordinate equal to $x$
-and pick $n-1$ distinct points on a small coordinate sphere around
-$q_1$. The remaining coordinates are obtained by scaling these
-points toward $q_1$; the scaling preserves their distinctness and
-varies continuously with the first coordinate.
+    The idea of the proof is to keep the first coordinate equal to $x$ and pick $n-1$ distinct points on a small sphere around a puncture. Scaling these points toward the puncture gives the remaining coordinates.
 
-Let $V$ be a coordinate ball centered at $q_1$ whose closure lies
-in a coordinate chart and avoids $Q_m\setminus\{q_1\}$. In these
-coordinates, take $q_1=0$ and let $V$ have radius $1$. Let $W$ be
-the concentric ball of radius $\tfrac12$. Pick mutually distinct
-points $y_2,\ldots,y_n$ on $\partial W$. All norms and scalar
-multiplication below are understood in these coordinates.
+    Let $V$ be a coordinate ball centered at $q_1$ whose closure lies in a chart and avoids the other points of $Q_m$. In these coordinates, take $q_1=0$ and let $V$ have radius one. Let $W$ be the concentric ball of radius $\frac12$. Pick mutually distinct points $y_2,\ldots,y_n$ on $\partial W$.
 
-For $2\leq i\leq n$, define
-$f_i:\overline V\setminus\{q_1\}\to M$ by
-\[
-f_i(x)=\|x\|y_i.
-\]
-Extend $f_i$ to $M\setminus Q_m$ by setting $f_i(x)=y_i$ for
-$x\notin V$. The two definitions agree on $\partial V$, where
-$\|x\|=1$, so each $f_i$ is continuous by the pasting lemma.
+    For $2\leq i\leq n$, define $f_i(x)=\|x\|y_i$ on $\overline V-\{q_1\}$, using the chosen coordinates. Extend $f_i$ to $M-Q_m$ by setting $f_i(x)=y_i$ outside $V$. The definitions agree on $\partial V$, where $\|x\|=1$, so $f_i$ is continuous. The points $f_2(x),\ldots,f_n(x)$ are distinct and avoid $Q_m$. Inside $V$ they differ from $x$ because $\|f_i(x)\|=\|x\|/2<\|x\|$. Outside $V$ they lie in $V$ and so again differ from $x$.
 
-The points $f_2(x),\ldots,f_n(x)$ are mutually distinct and avoid
-$Q_m$. They also differ from $x$: for
-$x\in\overline V\setminus\{q_1\}$,
-\[
-\|f_i(x)\|=\tfrac12\|x\|<\|x\|,
-\]
-while for $x\notin V$, we have $f_i(x)=y_i\in\partial W\subset V$.
+    If we set $f_1=\operatorname{id}$, then $f(x)=(f_1(x),\ldots,f_n(x))$ is a continuous map into $F_{m,n}$. Since $(\pi\circ f)(x)=x$, the map $f$ is a section.
 
-If we set $f_1=\operatorname{id}_{M\setminus Q_m}$, then
-\[
-f(x):=(f_1(x),f_2(x),\ldots,f_n(x))
-\]
-is a continuous map into $F_{m,n}(M)$. Moreover,
-$(\pi\circ f)(x)=x$, which proves that $\pi$ admits a section.
 \end{proof}
+Before computing the homotopy groups of the configuration space, we need two more tools. The long exact sequence relates the fiber to the base, and the section will allow us to split that sequence.
 
-Before computing the homotopy groups of the configuration space, we
-need two more tools: the long exact sequence of a fibration and a
-splitting argument. We first explain the long exact sequence,
-following~\cite[Theorem~4.41]{Hatcher}.
 
 \begin{thm}[Long exact sequence of a fibration]\label{thm:les}
-Let $p:(E,e_0)\to(B,b_0)$ be a Serre fibration, with fiber
-$F=p^{-1}(b_0)$ and inclusion $i:F\hookrightarrow E$. There is a
-long exact sequence
-\[
-\cdots\longrightarrow\pi_r(F)\xrightarrow{i_*}\pi_r(E)
-\xrightarrow{p_*}\pi_r(B)\xrightarrow{\partial}
-\pi_{r-1}(F)\longrightarrow\cdots.
-\]
-At its lower end, the sequence continues as
-\[
-\pi_1(F)\xrightarrow{i_*}\pi_1(E)\xrightarrow{p_*}\pi_1(B)
-\xrightarrow{\partial}\pi_0(F)\longrightarrow\pi_0(E)
-\longrightarrow\pi_0(B),
-\]
-where the terms involving $\pi_0$ are pointed sets. No section is
-required for this sequence.
+    A Serre fibration $p:(E,e_0)\rightarrow(B,b_0)$ with fiber $F=p^{-1}(b_0)$ and inclusion $i:F\hookrightarrow E$ induces a long exact sequence
+    \[
+    \cdots\longrightarrow\pi_n(F)\xrightarrow{i_*}\pi_n(E)\xrightarrow{p_*}
+    \pi_n(B)\xrightarrow{\delta_n}\pi_{n-1}(F)\longrightarrow\cdots .
+    \]
+    At its lower end the sequence continues through $\pi_1(B)\to\pi_0(F)\to\pi_0(E)\to\pi_0(B)$, with $\pi_0$ interpreted as a pointed set.
 \end{thm}
-\begin{thm}[Long exact sequence of a fibration]\label{thm:les}
-Let $p:(E,e_0)\to(B,b_0)$ be a Serre fibration, with fiber
-$F=p^{-1}(b_0)$ and inclusion $i:F\hookrightarrow E$. There is a
-long exact sequence
-\[
-\cdots\longrightarrow\pi_r(F)
-\xrightarrow{i_*}\pi_r(E)
-\xrightarrow{p_*}\pi_r(B)
-\xrightarrow{\partial}\pi_{r-1}(F)
-\longrightarrow\cdots.
-\]
-At its lower end, the sequence continues as
-\[
-\pi_1(F)\xrightarrow{i_*}\pi_1(E)
-\xrightarrow{p_*}\pi_1(B)
-\xrightarrow{\partial}\pi_0(F)
-\longrightarrow\pi_0(E)
-\longrightarrow\pi_0(B),
-\]
-where the terms involving $\pi_0$ are pointed sets. No section is
-required for this sequence.
-\end{thm}
+
 
 \begin{proof}
-The maps $i_*$ and $p_*$ are induced by the inclusion $i$ and
-projection $p$, respectively. If a based section
-$s:(B,b_0)\to(E,e_0)$ is given, $s_*$ denotes its induced homomorphism.
+    The maps $i_*$ and $p_*$ are induced by the inclusion and projection. The remaining construction is the connecting homomorphism $\delta_n$, which we describe for $n\geq2$. For the pointed-set terms, see \cite[Theorem~4.41]{Hatcher}.
 
-The main construction is the connecting homomorphism
-$\partial:\pi_r(B,b_0)\to\pi_{r-1}(F,e_0)$. We construct it
-first, check that it is well defined, and then verify exactness.
+    Let $J^n\subset I^{n+1}$ be the union of all faces except the top face. Formally,
+    \[
+    J^n=(I^n\times\{0\})\cup(\partial I^n\times I).
+    \]
+    Flattening the sides of the cube gives a homeomorphism of pairs
+    \[
+    (I^{n+1},J^n)\cong(I^{n+1},I^n\times\{0\}).
+    \]
+    Thus the Serre lifting property applies to the inclusion of $J^n$.
 
-Let $J^n\subset I^{n+1}$ be the union of all faces except the top
-face. Formally, define
-\[
-J^n=(I^n\times\{0\})\cup(\partial I^n\times I)
-\subset\partial I^{n+1}.
-\]
-Fix $r\geq2$. By flattening the sides of the cube, we obtain a
-homeomorphism of the pair
-$(I^r,J^{r-1})$ with
-$(I^{r-1}\times I,I^{r-1}\times\{0\})$, so the Serre lifting
-property applies to this inclusion.
+    Represent $[\alpha]\in\pi_n(B,b_0)$ by $\alpha:(I^n,\partial I^n)\rightarrow(B,b_0)$. Let $\bar e_0:J^{n-1}\rightarrow E$ be constant at $e_0$. Then the following square commutes.
 
-Represent $[\alpha]\in\pi_r(B,b_0)$ by a map
-$\alpha:(I^r,\partial I^r)\to(B,b_0)$, and let
-$\overline e_0:J^{r-1}\to E$ be constant at $e_0$. The following
-square commutes because $\alpha$ sends $J^{r-1}$ to $b_0$:
+    \[
+    \begin{tikzcd}
+    J^{n-1} \arrow[r, "\bar e_0"] \arrow[d, hook] & E \arrow[d, "p"] \\
+    I^n \arrow[r, "\alpha"'] \arrow[ur, dashed, "\beta"] & B
+    \end{tikzcd}
+    \]
+
+
+    By the Serre lifting property, there exists a lift $\beta:I^n\to E$. We define
+    \[
+    \delta_n[\alpha]=[\beta(-,1)]\in\pi_{n-1}(F,e_0).
+    \]
+    The top face maps into the fiber because $p\beta(u,1)=\alpha(u,1)=b_0$. Its boundary lies in $J^{n-1}$, where $\beta$ equals $e_0$.
+
+    We next check that $\delta_n$ is well defined. Let $[\alpha_0]=[\alpha_1]$, and let $h:I^n\times I\rightarrow B$ be a homotopy relative to $\partial I^n$ from $\alpha_0$ to $\alpha_1$. Let $\beta_0,\beta_1$ be lifts constructed as above. Consider the following square.
+
+    \[
+    \begin{tikzcd}
+    \widetilde J^n \arrow[r, "k"] \arrow[d, hook] & E \arrow[d, "p"] \\
+    I^n\times I \arrow[r, "h"'] & B
+    \arrow[from=2-1, to=1-2, dashed, "l"]
+    \end{tikzcd}
+    \]
+
+Here $\widetilde J^n=(I^n\times\{0,1\})\cup(J^{n-1}\times I)$ is the union of all faces of $I^n\times I$ except the face $\{t_n=1\}$. Define $k$ to be $\beta_0$ on $I^n\times\{0\}$, $\beta_1$ on $I^n\times\{1\}$, and constant at $e_0$ on $J^{n-1}\times I$. These definitions agree on intersections, so $k$ is continuous by the pasting lemma.
+
+The diagram commutes on each face. As before, the Serre lifting property gives a lift $l:I^n\times I\rightarrow E$. Its restriction to $I^{n-1}\times\{1\}\times I$ is a homotopy in $F$ from $\beta_0(-,1)$ to $\beta_1(-,1)$ because $h$ is constant there. This homotopy fixes the boundary, so the two maps define the same element of $\pi_{n-1}(F)$. Taking $h$ constant in the homotopy parameter also proves independence of the choice of lift. Finally, concatenating representatives and their lifts in the first cube coordinate concatenates the corresponding top faces. Thus $\delta_n$ is a homomorphism.
+
+\medskip
+
+We now check exactness. At $\pi_n(E)$, the inclusion $\im(i_*)\subseteq\ker(p_*)$ follows because $p\circ i$ is constant at $b_0$.
+
+For the other inclusion, let $[\alpha]\in\ker(p_*)$. Then $p\circ\alpha$ is homotopic to the constant map at $b_0$ relative to $\partial I^n$. Let $h:I^n\times I\rightarrow B$ be such a homotopy, with $h(-,0)=p\circ\alpha$.
+
+As before, define $k$ so that the following square commutes.
+
 \[
 \begin{tikzcd}
-J^{r-1}\arrow[r,"\overline e_0"]\arrow[d,hook]
-  &E\arrow[d,"p"]\\
-I^r\arrow[r,"\alpha"']\arrow[ur,dashed,"\beta"]&B.
+J^n \arrow[r, "k"] \arrow[d] & E \arrow[d, "p"] \\
+I^n\times I \arrow[r, "h"'] & B
+\arrow[from=2-1, to=1-2, dashed, "l"]
 \end{tikzcd}
 \]
-The Serre lifting property gives a lift $\beta:I^r\to E$.
-Its restriction to the top face lies in $F$, since
-\[
-p\beta(u,1)=\alpha(u,1)=b_0.
-\]
-The boundary of that face lies in $J^{r-1}$, where $\beta$ equals
-$e_0$. We may therefore define
-\[
-\partial[\alpha]=[\beta(-,1)]\in\pi_{r-1}(F,e_0).
-\]
 
-We next check that this definition is independent of the choices.
-Suppose $[\alpha_0]=[\alpha_1]$, and choose a homotopy
-$h:I^r\times I\to B$ relative to $\partial I^r$ from
-$\alpha_0$ to $\alpha_1$. Let $\beta_0$ and $\beta_1$ be
-the lifts used to construct their connecting classes. Define
-\[
-\widetilde J^r=(I^r\times\{0,1\})\cup(J^{r-1}\times I).
-\]
-In the coordinates $(u,t,s)\in I^{r-1}\times I\times I$,
-this is the union of all boundary faces except $\{t=1\}$.
-Define $k:\widetilde J^r\to E$ to equal $\beta_0$ at $s=0$,
-$\beta_1$ at $s=1$, and $e_0$ on $J^{r-1}\times I$.
-These definitions agree on intersections, so $k$ is continuous by
-the pasting lemma. We obtain the lifting diagram
-\[
-\begin{tikzcd}
-\widetilde J^r\arrow[r,"k"]\arrow[d,hook]&E\arrow[d,"p"]\\
-I^r\times I\arrow[r,"h"']\arrow[ur,dashed,"l"]&B.
-\end{tikzcd}
-\]
-As before, the inclusion of all but one face has the required
-lifting property. Restrict the resulting lift $l$ to
-$I^{r-1}\times\{1\}\times I$. At $s=0$ and $s=1$, its
-values are $\beta_0(-,1)$ and $\beta_1(-,1)$, respectively.
-It lies in $F$ because $h$ is constant at $b_0$ on this face,
-and it fixes the boundary at $e_0$. Thus it is a based homotopy
-in $F$, proving that the two connecting classes agree.
+Here $k$ is $\alpha$ on $I^n\times\{0\}$ and constant at $e_0$ on the other faces of $J^n$. Let $l$ be a lift in the diagram.
 
-Taking $\alpha_0=\alpha_1$ and a constant homotopy also proves
-independence of the chosen lift. Finally, concatenation in one of
-the coordinates of $I^{r-1}$ concatenates the top-face maps, so
-$\partial$ is a homomorphism.
+Define $\gamma:I^n\rightarrow F$ by $\gamma(u)=l(u,1)$. Its image lies in the fiber because $p\circ\gamma=h(-,1)$ is constant at $b_0$. Since $l$ is a homotopy from $\alpha$ to $i\circ\gamma$ relative to $\partial I^n$, we have $[\alpha]=i_*[\gamma]$.
 
-We now verify exactness at each group term.
+\medskip
 
-\emph{Exactness at $\pi_r(E)$.}
-Since $p\circ i$ is constant at $b_0$, we have
-$p_*\circ i_*=0$, and hence
-\[
-\im(i_*)\subseteq\ker(p_*).
-\]
-For the reverse inclusion, let $[\alpha]\in\ker(p_*)$. Choose a
-based null-homotopy $h:I^r\times I\to B$ with
-\[
-h(-,0)=p\circ\alpha,\qquad h(-,1)=b_0.
-\]
-On $J^r$, define $k$ to be $\alpha$ on the bottom face and
-constant at $e_0$ on the side faces. The definitions agree because
-$\alpha$ is based. We obtain a lift in the following diagram:
-\[
-\begin{tikzcd}
-J^r\arrow[r,"k"]\arrow[d,hook]&E\arrow[d,"p"]\\
-I^r\times I\arrow[r,"h"']\arrow[ur,dashed,"l"]&B.
-\end{tikzcd}
-\]
-Set $\gamma(u)=l(u,1)$. Since
-$p\gamma(u)=h(u,1)=b_0$, this is a based map into $F$.
-Moreover, $l$ is a homotopy relative to $\partial I^r$ from
-$\alpha$ to $i\circ\gamma$. Consequently,
-\[
-[\alpha]=i_*[\gamma],
-\]
-which proves $\ker(p_*)\subseteq\im(i_*)$.
+For exactness at $\pi_n(B)$, we first show $\im(p_*)\subseteq\ker(\delta_n)$.
 
-\emph{Exactness at $\pi_r(B)$.}
-First let $[\alpha]=p_*[\beta]$, where
-$\beta:(I^r,\partial I^r)\to(E,e_0)$, and choose
-$\alpha=p\circ\beta$. The same map $\beta$ can be used as
-the lift in the construction of $\partial$:
-\[
-\begin{tikzcd}
-J^{r-1}\arrow[r,"\overline e_0"]\arrow[d,hook]
-  &E\arrow[d,"p"]\\
-I^r\arrow[r,"\alpha"']\arrow[ur,dashed,"\beta"]&B.
-\end{tikzcd}
-\]
-Its top face is constant at $e_0$, so
-\[
-\partial p_*[\beta]=[\beta(-,1)]=0.
-\]
-This proves $\im(p_*)\subseteq\ker(\partial)$.
+Let $\beta$ represent an element of $\pi_n(E)$, and let $\alpha=p\circ\beta$. We may use $\beta$ itself as the lift that defines $\delta_n[\alpha]$.
 
-Conversely, suppose $\partial[\alpha]=0$, and let $\beta$
-be a lift used to define this connecting class. There is a based
-null-homotopy $h:I^{r-1}\times I\to F$ such that
-\[
-h(-,0)=\beta(-,1),\qquad h(-,1)=e_0.
-\]
-We can ``stack'' $h$ on top of $\beta$, using the last coordinate
-to define
-\[
-\beta'(u,t)=
-\begin{cases}
-\beta(u,2t),&0\leq t\leq\tfrac12,\\
-h(u,2t-1),&\tfrac12\leq t\leq1,
-\end{cases}
-\]
-where we regard $F$ as a subspace of $E$.
-The two formulas agree at $t=\tfrac12$, and $\beta'$ is constant
-at $e_0$ on all of $\partial I^r$. Thus $\beta'$ is a continuous
-based map and represents an element of $\pi_r(E)$.
+    \[
+    \begin{tikzcd}
+    J^{n-1} \arrow[r, "\bar e_0"] \arrow[d] & E \arrow[d, "p"] \\
+    I^n \arrow[r, "\alpha"'] \arrow[ur, dashed, "\beta"] & B
+    \end{tikzcd}
+    \]
 
-Its projection traverses $\alpha$ during the first half of the
-last coordinate and is constant at $b_0$ during the second half,
-because $h$ lies in $F$. This reparametrization is based homotopic
-to $\alpha$, so
-\[
-p_*[\beta']=[\alpha].
-\]
-Therefore $\ker(\partial)\subseteq\im(p_*)$, proving exactness
-at $\pi_r(B)$.
+This square commutes since $p\circ\beta=\alpha$ and $\beta$ sends the whole boundary of $I^n$ to $e_0$. In particular, $\delta_n p_*[\beta]=[\beta(-,1)]=0$.
 
-\emph{Exactness at $\pi_{r-1}(F)$.}
-If $\partial[\alpha]=[\beta(-,1)]$, then
-$\beta(-,0)=e_0$ and $\beta$ fixes the side faces at $e_0$.
-Thus $\beta$ itself is a based homotopy in $E$ from the constant
-map to $i\circ\beta(-,1)$. It follows that
-\[
-i_*\partial[\alpha]=0,
-\]
-proving $\im(\partial)\subseteq\ker(i_*)$.
+For the other direction, let $[\alpha]\in\ker(\delta_n)$, and choose a lift $\beta$ with $\beta(-,1)$ representing $\delta_n[\alpha]$. The top face is homotopic in $F$ to the constant map at $e_0$ relative to its boundary. Denote this homotopy by $h:I^{n-1}\times I\rightarrow F$, with $h(-,0)=\beta(-,1)$.
 
-For the reverse inclusion, let $[\gamma]\in\pi_{r-1}(F)$
-and suppose $i_*[\gamma]=0$. Choose a based homotopy
-$h:I^{r-1}\times I\to E$ with
-\[
-h(-,0)=e_0,\qquad h(-,1)=i\circ\gamma.
-\]
-The projection $\alpha=p\circ h$ sends every boundary face of
-$I^r$ to $b_0$: on the top face this follows because $\gamma$
-takes values in $F$, and on the other faces because $h=e_0$.
-Thus $\alpha$ represents an element of $\pi_r(B)$, and we can
-use $h$ as its lift.
+Now stack $h$ on top of $\beta$ to obtain a new map $\beta':I^n\rightarrow E$. In the last coordinate, use $\beta(u,2t)$ for $0\leq t\leq\frac12$ and $i(h(u,2t-1))$ for $\frac12\leq t\leq1$. The two formulas agree in the middle and $\beta'$ sends the entire boundary to $e_0$, so $[\beta']\in\pi_n(E)$.
 
-Since $h(-,1)=i\circ\gamma$, its restriction to the top face,
-regarded as an $F$-valued map, is $\gamma$. Hence
-\[
-\partial[\alpha]=[\gamma]\quad\text{in }\pi_{r-1}(F).
-\]
-This proves $\ker(i_*)\subseteq\im(\partial)$.
+The first half of $p\circ\beta'$ traces $\alpha$, and the second half is constant at $b_0$ since $h$ lies in $F$. Reparametrizing the last coordinate gives $[p\circ\beta']=[\alpha]$.
 
-For $r=1$, define $\partial[\alpha]$ as the path component of the
-endpoint of a lift of $\alpha$ starting at $e_0$. The same lifting
-arguments give exactness at the remaining terms, with the $\pi_0$
-terms interpreted as pointed sets.
+Hence, $[\alpha]\in \im (p_*)$.
+
+\medskip
+
+For exactness at $\pi_{n-1}(F)$, we first show $\im(\delta_n)\subseteq\ker(i_*)$. Let $[\alpha]\in\pi_n(B)$ and choose $\beta$ with $\delta_n[\alpha]=[\beta(-,1)]$. The lift $\beta$ gives a homotopy in $E$ from the constant map $\beta(-,0)$ to $\beta(-,1)$ relative to the boundary. Thus $i_*\delta_n[\alpha]=0$.
+
+Conversely, let $[\gamma]\in\pi_{n-1}(F)$ satisfy $i_*[\gamma]=0$. Choose a homotopy $h:I^{n-1}\times I\rightarrow E$ relative to the boundary with $h(-,0)=\bar e_0$ and $h(-,1)=i\circ\gamma$. Then $\alpha=p\circ h$ maps $\partial I^n$ to $b_0$ and represents an element of $\pi_n(B)$. We may use $h$ itself as the lift of $\alpha$, giving $\delta_n[\alpha]=[\gamma]$. This proves the reverse inclusion.
+
+
 \end{proof}
 
-\begin{lem}\label{lem:section-homotopy}
-If the Serre fibration in Theorem~\ref{thm:les} has a section
-$s:(B,b_0)\to(E,e_0)$, then $p_*$ is surjective and $i_*$ is
-injective on homotopy groups in every positive degree.
+\begin{lem}
+    If the fibration in Theorem~\ref{thm:les} admits a section $s$ with $s(b_0)=e_0$, then $p_*$ is surjective and $i_*$ is injective on $\pi_j$ for every $j\geq1$.
 \end{lem}
+
 \begin{proof}
-The section induces $s_*:\pi_r(B)\to\pi_r(E)$, and
-\[
-p_*\circ s_*=(p\circ s)_*=(\operatorname{id}_B)_*
-  =\operatorname{id}_{\pi_r(B)}.
-\]
-Thus $p_*$ is surjective. To show that $i_*$ is injective on
-$\pi_r(F)$, use this surjectivity in degree $r+1$. Exactness gives
-\[
-\ker\bigl(\partial:\pi_{r+1}(B)\to\pi_r(F)\bigr)
-  =\im(p_*)=\pi_{r+1}(B).
-\]
-Consequently, this connecting homomorphism is zero, and exactness
-again gives $\ker(i_*)=\im(\partial)=0$.
+    The map $p_*$ is surjective because $p_*\circ s_*=(p\circ s)_*=\operatorname{id}$. This holds in every degree. By exactness, $\ker\delta_{j+1}=\im p_*=\pi_{j+1}(B)$, so $\delta_{j+1}=0$. By exactness again, $\ker i_*=\im\delta_{j+1}=0$. Thus $i_*$ is injective.
 \end{proof}
 
-As a consequence, the long exact sequence breaks into short exact
-sequences. For $r\geq2$, these are sequences of abelian groups,
-and $s_*$ is a right inverse to $p_*$. We can therefore apply the
-following splitting argument.
+As a consequence, the section splits the long exact sequence into short exact sequences. In the notation $p=\pi$, for $i\geq2$ we have
+$$
+0 \rightarrow \pi_i (F) \xrightarrow{i_*} \pi_i(E)  \underset{s_*}{\overset{\pi_*}{\rightleftarrows}} \pi_i(B)  \rightarrow 0.
+$$
 
-\begin{samepage}
 \begin{lem}[Splitting lemma]\label{lem:splitting}
-If a Serre fibration $p:E\to B$ with fiber $F$ has a section $s$,
-choose $e_0=s(b_0)$. For every
-$r\geq2$, there is a split short exact sequence
-\[
-0\longrightarrow\pi_r(F)\xrightarrow{i_*}\pi_r(E)
-\xrightarrow{p_*}\pi_r(B)\longrightarrow0,
-\]
-and hence an isomorphism
-\[
-\pi_r(E)\cong\pi_r(F)\oplus\pi_r(B).
-\]
+    Given a short exact sequence as above, for $i\geq2$ we have
+
+    $$
+    \pi_i(E)\cong\pi_i(F)\oplus\pi_i(B).
+    $$
 \end{lem}
-\end{samepage}
+
 \begin{proof}
-By Lemma~\ref{lem:section-homotopy}, the displayed sequence is
-exact, and $s_*$ splits $p_*$. For simplicity, write
-$A=\pi_r(F)$, $G=\pi_r(E)$, and $C=\pi_r(B)$. Then
-\[
-0\longrightarrow A\xrightarrow{i_*}G
-  \underset{s_*}{\overset{p_*}{\rightleftarrows}}
-  C\longrightarrow0.
-\]
-First observe that $\ker(p_*)\cap\im(s_*)=\{0\}$. Indeed,
-if $p_*(b)=0$ and $b=s_*(c)$, then
-$c=p_*s_*(c)=p_*(b)=0$, and hence $b=0$.
+    For simplicity of notation, write $A=\pi_i(F)$, $B'=\pi_i(E)$ and $C=\pi_i(B)$. These groups are abelian since $i\geq2$, and we have
+    $$
+0 \rightarrow A \xrightarrow{i_*} B' \underset{s_*}{\overset{\pi_*}{\rightleftarrows}} C \rightarrow 0.
+$$
+Notice that $\ker\pi_*\cap\im s_*=\{0\}$. Indeed, if $\pi_*(b)=0$ and $b=s_*(c)$, then $c=\pi_*s_*(c)=0$, so $b=0$.
 
-Next, every $b\in G$ can be written as
-\[
-b=(b-s_*p_*(b))+s_*p_*(b),
-\]
-with the first summand in $\ker(p_*)=\im(i_*)$ and the second in
-$\im(s_*)$. This proves $G=\ker(p_*)\oplus\im(s_*)$.
-Moreover, $i_*$ is injective, so $A\cong\im(i_*)=\ker(p_*)$.
-The identity $p_*s_*=\operatorname{id}$ makes $s_*$ injective,
-so $C\cong\im(s_*)$. Putting these identifications together gives
-\[
-\pi_r(E)=\ker(p_*)\oplus\im(s_*)
-\cong\pi_r(F)\oplus\pi_r(B).
-\]
+For any $b\in B'$, write $b=(b-s_*\pi_*(b))+s_*\pi_*(b)$. The first term lies in $\ker\pi_*$ and the second in $\im s_*$, so $B'=\ker\pi_*\oplus\im s_*$.
+
+Moreover, since $i_*$ is injective, we have $A\cong \im i_* = \ker \pi_*$. Because $\pi_*s_*$ is bijective, $s_*$ is injective. It follows that $C\cong \im s_*$.
+
+Putting everything together, we have 
+$$
+B'\cong\ker\pi_*\oplus\im s_*\cong A\oplus C.
+$$
 \end{proof}
-
 
 \begin{thm}\label{thm:direct-sum}
-Let $M$ be a manifold. For $n\geq2$ and $r\geq2$,
-\[
-\pi_r(F_{1,n-1}(M))\cong
-\bigoplus_{k=1}^{n-1}\pi_r(M\setminus Q_k).
-\]
+    For $m\geq1$, $n\geq1$ and $i\geq2$,
+    \[
+    \pi_i(F_{m,n})\cong\bigoplus_{k=m}^{m+n-1}\pi_i(M-Q_k),
+    \]
+    where $Q_m\subset Q_{m+1}\subset\cdots$ are obtained by adding one point at a time.
 \end{thm}
 \begin{proof}
-By Theorem~\ref{thm:fadell-neuwirth}, the projection
-$F_{m,n}(M)\to M\setminus Q_m$ is a fiber bundle for $n>1$.
-By Lemma~\ref{lem:section}, it admits a section when $m\geq1$,
-so Lemma~\ref{lem:splitting} gives
-\[
-\pi_r(F_{m,n}(M))\cong
-\pi_r(F_{m+1,n-1}(M))\oplus\pi_r(M\setminus Q_m).
-\]
-Starting with $F_{1,n-1}(M)$ and applying the same argument to
-each successive fiber, we obtain, for $n\geq3$,
-\begin{align*}
-\pi_r(F_{1,n-1}(M))
-  &\cong\pi_r(F_{2,n-2}(M))\oplus\pi_r(M\setminus Q_1)\\
-  &\hspace{2em}\vdots\\
-  &\cong\pi_r(F_{n-1,1}(M))\oplus
-       \bigoplus_{k=1}^{n-2}\pi_r(M\setminus Q_k)\\
-  &\cong\bigoplus_{k=1}^{n-1}\pi_r(M\setminus Q_k).
-\end{align*}
-The last step uses $F_{n-1,1}(M)=M\setminus Q_{n-1}$.
-For $n=2$, the statement is simply $F_{1,1}(M)=M\setminus Q_1$.
-At each step the number of moving points decreases by one and
-the number of punctures increases by one, proving the formula.
+    By Theorem~\ref{thm:fadell-neuwirth}, we have a fiber bundle
+    \[
+    F_{m+1,n-1}\longrightarrow F_{m,n}\xrightarrow{\pi} M-Q_m
+    \]
+    for $n>1$. By Lemma~\ref{lem:section}, $\pi$ admits a section when $m\geq1$. Applying Lemma~\ref{lem:splitting} gives
+    \[
+    \pi_i(F_{m,n})\cong\pi_i(F_{m+1,n-1})\oplus\pi_i(M-Q_m).
+    \]
+    For $n\geq2$, apply this formula with $(m,n)$ replaced by $(m+j,n-j)$ for $j=0,\ldots,n-2$. This gives one summand $\pi_i(M-Q_{m+j})$ for each $j$. The remaining term is $\pi_i(F_{m+n-1,1})=\pi_i(M-Q_{m+n-1})$, giving the stated direct sum. For $n=1$ the formula follows from $F_{m,1}=M-Q_m$. In particular, for one fixed point and $n-1$ moving points ($n\geq2$), we recover
+    \[
+    \pi_i(F_{1,n-1})\cong\bigoplus_{k=1}^{n-1}\pi_i(M-Q_k).
+    \]
 \end{proof}
 
-\begin{cor}\label{cor:unpunctured-sum}
-If the first-coordinate projection $F_{0,n}(M)\to M$ admits a
-section, then, for $r\geq2$,
-\[
-\pi_r(F_{0,n}(M))\cong\pi_r(M)\oplus
-\bigoplus_{k=1}^{n-1}\pi_r(M\setminus Q_k).
-\]
+\begin{cor}\label{cor:direct-sum}
+    If $\pi:F_{0,n}\rightarrow M$ admits a section, then for $i\geq2$,
+    \[
+    \pi_i(F_{0,n})\cong\bigoplus_{k=0}^{n-1}\pi_i(M-Q_k).
+    \]
 \end{cor}
 \begin{proof}
-Apply Lemma~\ref{lem:splitting} to this projection and
-Theorem~\ref{thm:direct-sum} to its fiber $F_{1,n-1}(M)$.
-For $n=1$, the sum is empty and the statement is immediate.
+    For $n>1$, the section splits off the term $\pi_i(M)$, and Theorem~\ref{thm:direct-sum} gives the remaining terms from the fiber $F_{1,n-1}$. For $n=1$, the projection is the identity.
 \end{proof}
 
-We next specialize to surfaces. We use the classification fact that
-a simply connected surface without boundary is homeomorphic to
-$S^2$ or $\mathbb{R}^2$; see~\cite[Example~1B.2]{Hatcher}.
-
-\begin{lem}\label{lem:compact-cover}
-If a path-connected Hausdorff space $X$ has a compact universal
-cover $\widetilde X$, then $\pi_1(X)$ is finite.
+\begin{lem}\label{lem:finite-pi}
+    If a path-connected Hausdorff space $X$ has a compact universal cover, then $\pi_1(X)$ is finite.
 \end{lem}
-\begin{proof}
-Let $p:\widetilde X\to X$ be the universal covering map, fix
-$x_0\in X$, and consider the action of $\pi_1(X,x_0)$ on
-$p^{-1}(x_0)$ obtained by lifting loops. With multiplication of
-loops in traversal order, this is the right action
-\[
-y\cdot[\gamma]=\widetilde\gamma_y(1),
-\]
-where $\widetilde\gamma_y$ is the unique lift of $\gamma$
-starting at $y$. Homotopy lifting makes the endpoint independent
-of the representative of $[\gamma]$, and concatenating paths
-verifies the action law.
 
-The stabilizer of $y$ consists precisely of loop classes whose
-lifts starting at $y$ are closed. By the covering-space lifting
-criterion, or Proposition~1.31 of~\cite{Hatcher},
-\[
-\Stab(y)=p_*\pi_1(\widetilde X,y).
-\]
-The action is transitive: given two points in $p^{-1}(x_0)$,
-a path between them in the path-connected space $\widetilde X$
-projects to a loop at $x_0$ whose lift joins those points.
-The coset identification for a transitive action therefore gives
-\[
-|p^{-1}(x_0)|
-  =[\pi_1(X,x_0):p_*\pi_1(\widetilde X,y)].
-\]
-Since $\widetilde X$ is simply connected, the subgroup on the
-right is trivial. Thus $|p^{-1}(x_0)|=|\pi_1(X,x_0)|$,
-as also expressed by~\cite[Proposition~1.32]{Hatcher}.
-Finally, $p^{-1}(x_0)$ is closed in the compact space
-$\widetilde X$ because $X$ is Hausdorff, and it is discrete
-because $p$ is a covering. A compact discrete space is finite,
-so $\pi_1(X)$ is finite.
+\begin{proof}
+    Let $p:\tilde X\to X$ be the universal cover. Consider the right action of $\pi_1(X,x_0)$ on $p^{-1}(x_0)$ given by $y\cdot[\gamma]=\tilde\gamma_y(1)$, where $\tilde\gamma_y$ is the lift of $\gamma$ starting at $y$. Here the product of two loops traverses the first loop first. Homotopy lifting makes the endpoint independent of the representative, and lifting a concatenation gives the action law.
+
+    The stabilizer of $y$ consists of the classes whose lifts starting at $y$ are loops. Thus $\operatorname{Stab}(y)=p_*\pi_1(\tilde X,y)$. The action is transitive since any two points of the fiber can be joined by a path in $\tilde X$ projecting to a loop at $x_0$. By the orbit--stabilizer theorem,
+    \[
+    |p^{-1}(x_0)|=[\pi_1(X,x_0):p_*\pi_1(\tilde X,y)].
+    \]
+    Since $\tilde X$ is simply connected, the stabilizer is trivial. The fiber is closed in the compact space $\tilde X$ and is discrete, so it is finite. It follows that $\pi_1(X,x_0)$ is finite.
 \end{proof}
 
-\begin{thm}\label{thm:aspherical}
-Let $M$ be a closed surface. For $m\geq1$ and $n\geq1$, the
-space $F_{m,n}(M)$ is aspherical.
+\begin{thm} \label{thm:aspherical}
+    Let $M$ be a compact surface. Then $F_{m,n}$ is aspherical for $m\geq1$ and $n\geq1$.
 \end{thm}
 \begin{proof}
-We first claim that the punctured surface $M\setminus Q_k$ is
-aspherical for every $k\geq1$. It is connected and noncompact.
-As a manifold, it is locally path-connected and semilocally simply
-connected, so its universal cover exists. The cover is itself a
-simply connected surface without boundary, and hence is
-homeomorphic to either $S^2$ or $\mathbb{R}^2$.
 
-If the universal cover were $S^2$, its image under the covering
-map would be compact. This would make $M\setminus Q_k$ compact,
-contrary to the fact that it is a punctured closed surface.
-Therefore the universal cover must be $\mathbb{R}^2$.
-The higher homotopy groups of a space agree with those of its
-covering space by Theorem~\ref{thm:cover-homotopy}, so
-\[
-\pi_r(M\setminus Q_k)\cong\pi_r(\mathbb{R}^2)=0
-\qquad(r\geq2).
-\]
-Finally, the same splitting argument as in
-Theorem~\ref{thm:direct-sum} expresses the homotopy group of the
-configuration space as a direct sum of these groups:
-\[
-\pi_r(F_{m,n}(M))\cong
-\bigoplus_{k=m}^{m+n-1}\pi_r(M\setminus Q_k)=0
-\qquad(r\geq2).
-\]
-This is exactly the required asphericity.
+    We claim that $M-Q_k$ is aspherical for every $k\geq1$. Its universal cover exists because the punctured surface is locally Euclidean and path connected. By the classification of simply connected surfaces without boundary, this cover is homeomorphic to either the plane or the sphere.
+
+    If the cover were a sphere, its image under the covering map would be compact. However, $M-Q_k$ is noncompact, since it is a nonclosed subset of the Hausdorff surface $M$. Therefore its universal cover is a plane.
+
+    By Theorem~\ref{thm:cover-higher}, the higher homotopy groups of $M-Q_k$ agree with those of its contractible universal cover. Then Theorem~\ref{thm:direct-sum} gives $\pi_i(F_{m,n})=0$ for $i\geq2$, since each summand $\pi_i(M-Q_k)$ vanishes. The configuration spaces are path connected as well. This follows by induction on $n$ from the bundle in Theorem~\ref{thm:fadell-neuwirth}, since paths in the base lift and each fiber is path connected by induction.
 \end{proof}
 
-\begin{thm}\label{thm:closed-aspherical}
-If $M$ is a closed surface other than $S^2$ or $\mathbb{R}P^2$,
-then $F_{0,n}(M)$ is aspherical for every $n\geq1$.
+\begin{thm}
+    If $M$ is a compact surface other than $\mathbb{RP}^2$ or $S^2$, then $F_{0,n}$ is aspherical for every $n\geq1$.
 \end{thm}
 \begin{proof}
-By the classification of closed surfaces, $\pi_1(M)$ is infinite
-in these cases. Lemma~\ref{lem:compact-cover} rules out $S^2$ as
-the universal cover, so the universal cover is $\mathbb{R}^2$ and
-$M$ is aspherical. For $n\geq2$, the fiber
-$F_{1,n-1}(M)$ is aspherical by Theorem~\ref{thm:aspherical}.
-The exact sequence of
-\[
-F_{1,n-1}(M)\longrightarrow F_{0,n}(M)\longrightarrow M
-\]
-induces the exact sequence of
-\[
-\cdots\longrightarrow\pi_r(F_{1,n-1}(M))
-\longrightarrow\pi_r(F_{0,n}(M))
-\longrightarrow\pi_r(M)\longrightarrow\cdots.
-\]
-For $r\geq2$, both $\pi_r(F_{1,n-1}(M))$ and $\pi_r(M)$
-are zero. Exactness therefore forces $\pi_r(F_{0,n}(M))=0$.
-\end{proof}
+    By the classification of compact surfaces, $\pi_1(M)$ is infinite in these cases (its abelianization already has positive rank). Lemma~\ref{lem:finite-pi} rules out the sphere as its universal cover. The universal cover is therefore the plane, so $\pi_i(M)=0$ for $i\geq2$. This proves the result for $n=1$.
 
-\begin{cor}\label{cor:plane-aspherical}
-For every $m\geq0$ and $n\geq1$, the space
-$F_{m,n}(\mathbb{R}^2)$ is aspherical.
-\end{cor}
-\begin{proof}
-The space $\mathbb{R}^2\setminus Q_k$ is contractible for $k=0$
-and deformation retracts onto a wedge of $k$ circles for $k\geq1$.
-A connected graph has a contractible universal cover, so each of
-these spaces is aspherical~\cite[Section~1.A]{Hatcher}.
-Induction on $n$ using Theorem~\ref{thm:fadell-neuwirth} and
-the long exact sequence proves the assertion.
+    For $n>1$, the fibration gives the exact sequence
+    \[
+    \cdots\rightarrow\pi_i(F_{1,n-1})\rightarrow\pi_i(F_{0,n})\rightarrow\pi_i(M)\rightarrow\cdots .
+    \]
+    For $i\geq2$, both outside groups vanish by Theorem~\ref{thm:aspherical} and the preceding argument. Exactness now gives $\pi_i(F_{0,n})=0$, and path connectedness follows as in Theorem~\ref{thm:aspherical}.
 \end{proof}
-
-\begin{rem}
-Removing finitely many points from a connected manifold of dimension
-at least two leaves it path-connected. Moving points one at a time,
-using auxiliary positions if needed, then shows that the configuration
-spaces above are path-connected. They are manifolds, being open
-subspaces of products of manifolds, and hence have CW homotopy type.
-Thus the aspherical configuration spaces in these results are
-$K(\pi,1)$ spaces. The exclusions in
-Theorem~\ref{thm:closed-aspherical} are essential: already for
-$n=1$, both $S^2$ and $\mathbb{R}P^2$ have nonzero second homotopy
-group.
-\end{rem}
 
 
 \section{Connection to Braid Groups}
-\label{sec:braids}
-
-Configuration spaces are also related to the Artin braid group.
+A loop in the unordered configuration space of the plane moves the points back to their original set of positions. If we follow each point through time, its path traces a strand of a braid.
 
 \begin{defn}[Artin braid group]
-The \emph{Artin braid group} on $n\geq 2$ strands is the group
-\[
-B_n=\left\langle \sigma_1,\ldots,\sigma_{n-1}\ \middle|\
-\begin{array}{ll}
-\sigma_i\sigma_j=\sigma_j\sigma_i & |i-j|\geq 2,\\
-\sigma_i\sigma_{i+1}\sigma_i=\sigma_{i+1}\sigma_i\sigma_{i+1}
-  & 1\leq i\leq n-2
-\end{array}\right\rangle.
-\]
-We set $B_1=\{1\}$.
+    The Artin braid group $B_n$ has the standard presentation
+    \[
+        B_n \;=\;
+        \left\langle \sigma_1,\dots,\sigma_{n-1}\ \middle|\
+        \begin{array}{ll}
+        \sigma_i\sigma_j=\sigma_j\sigma_i & \text{if } |i-j|\ge 2,\\[4pt]
+        \sigma_i\sigma_{i+1}\sigma_i=\sigma_{i+1}\sigma_i\sigma_{i+1} & \text{for } 1\le i\le n-2
+        \end{array}
+        \right\rangle .
+    \]
+
 \end{defn}
 
-Now we define the classical braid group using configuration spaces.
-Let $a_i=(i,0)\in\mathbb R^2$, and write
+We now define the classical braid group using the configuration space. Let
 \[
-\begin{gathered}
-F=F_{0,n}(\mathbb R^2),\qquad
-B=B_{0,n}(\mathbb R^2)=F/S_n,\\
-z_0=(a_1,\ldots,a_n),\qquad \bar z_0=p(z_0),
-\end{gathered}
+    B_{0,n}(\mathbb{R}^2)=F_{0,n}(\mathbb{R}^2)/S_n.
 \]
-where $p:F\to B$ is the quotient map. We use the left action
-\[
-\sigma\cdot(x_1,\ldots,x_n)
-  =(x_{\sigma^{-1}(1)},\ldots,x_{\sigma^{-1}(n)}).
-\]
-Products of loops are traversed from left to right, while permutations
-are composed as functions: $(\sigma\tau)(i)=\sigma(\tau(i))$.
-The endpoint convention below makes the associated permutation map a
-homomorphism with these choices.
+Here $S_n$ acts on the left by $(\sigma\cdot z)_i=z_{\sigma^{-1}(i)}$, so $B_{0,n}(\mathbb{R}^2)$ is the \emph{unordered} configuration space of $n$ points in the plane.
+
+Choose the basepoint $z_0=(a_1,\ldots,a_n)$ in $F_{0,n}(\mathbb{R}^2)$, where $a_i=(i,0)$. Write $\bar z_0=p(z_0)$, where $p:F_{0,n}(\mathbb{R}^2)\to B_{0,n}(\mathbb{R}^2)$ is the quotient map.
 
 \begin{defn}[Classical braid group]
-The \emph{classical braid group} on $n$ strands is
-$\pi_1(B,\bar z_0)$.
+    The \emph{classical braid group} on $n$ strands is
+    \[
+        \pi_1\!\big(B_{0,n}(\mathbb{R}^2),\bar z_0\big).
+    \]
 \end{defn}
 
-\begin{thm}\label{thm:braid-equivalence}
-The classical braid group and the Artin braid group are isomorphic.
-\end{thm}
-
-To prove this, we use the short five lemma.
+To compare the two braid groups, we will use the short five lemma.
 
 \begin{lem}[Short five lemma]\label{lem:short-five}
-Suppose that the following diagram of groups commutes and has exact rows:
-\[
-\begin{tikzcd}[column sep=small]
-1\arrow[r]&A\arrow[r,"i"]\arrow[d,"f_A"']
-&D\arrow[r,"q"]\arrow[d,"f_D"']
-&C\arrow[r]\arrow[d,"f_C"']&1\\
-1\arrow[r]&A'\arrow[r,"i'"']
-&D'\arrow[r,"q'"']&C'\arrow[r]&1.
-\end{tikzcd}
-\]
-If $f_A$ and $f_C$ are isomorphisms, then $f_D$ is an isomorphism.
+    Consider a commutative diagram of groups with exact rows
+    \[
+        \begin{tikzcd}
+            1 \arrow[r] & A \arrow[r,"i"] \arrow[d,"f_A"']
+            & B \arrow[r,"p"] \arrow[d,"f_B"']
+            & C \arrow[r] \arrow[d,"f_C"']
+            & 1 \\
+            1 \arrow[r] & A' \arrow[r,"i'"']
+            & B' \arrow[r,"p'"']
+            & C' \arrow[r]
+            & 1 .
+        \end{tikzcd}
+    \]
+    If $f_A$ and $f_C$ are isomorphisms, then $f_B$ is an isomorphism.
 \end{lem}
 
 \begin{proof}
-To prove injectivity, let $d\in D$
-and suppose that $f_D(d)=1$. Applying $q'$ and using commutativity gives
-\[
-1=q'(f_D(d))=f_C(q(d)).
-\]
-Since $f_C$ is injective, $q(d)=1$. Exactness of the upper row implies
-that $d\in\ker q=\im i$, so $d=i(a)$ for some $a\in A$. Then
-\[
-1=f_D(d)=f_D(i(a))=i'(f_A(a)).
-\]
-The bottom row is exact, so $i'$ is injective and $f_A(a)=1$.
-Since $f_A$ is also injective, $a=1$ and hence $d=i(1)=1$.
-This proves that $f_D$ is injective.
+    We show that $f_B$ is injective and surjective.
 
-For surjectivity, take $d'\in D'$ and set $c'=q'(d')$.
-Choose $c\in C$ with $f_C(c)=c'$, using the surjectivity of $f_C$.
-Since $q$ is surjective, choose $d\in D$ with $q(d)=c$. We obtain
-\[
-q'(f_D(d))=f_C(q(d))=f_C(c)=c'=q'(d').
-\]
-Thus $d'f_D(d)^{-1}\in\ker q'=\im i'$. Choose $a'\in A'$ such that
-\[
-d'f_D(d)^{-1}=i'(a'),\qquad\text{so}\qquad
-d'=i'(a')f_D(d).
-\]
-The surjectivity of $f_A$ gives $a\in A$ with $f_A(a)=a'$, and
-commutativity now yields
-\[
-f_D(i(a)d)=i'(f_A(a))f_D(d)=i'(a')f_D(d)=d'.
-\]
-Hence $f_D$ is surjective as well, and therefore is an isomorphism.
+    For injectivity, let $b\in B$ and suppose $f_B(b)=1\in B'$. Applying $p'$ and using commutativity gives
+    \[
+        1=p'(f_B(b))=f_C(p(b)).
+    \]
+    Since $f_C$ is injective, $p(b)=1$, hence $b\in \ker(p)=\im(i)$.
+    So $b=i(a)$ for some $a\in A$. Then
+    \[
+        1=f_B(b)=f_B(i(a))=i'(f_A(a)).
+    \]
+    As $i'$ is injective (exactness at $A'$), we get $f_A(a)=1$.
+    Since $f_A$ is injective, $a=1$, hence $b=i(1)=1$.
+    Therefore $f_B$ is injective.
+
+    For surjectivity, let $b'\in B'$ and set $c'=p'(b')\in C'$.
+    Since $f_C$ is surjective, choose $c\in C$ with $f_C(c)=c'$.
+    Since $p$ is surjective (exactness at $C$), choose $b\in B$ with $p(b)=c$.
+    Then
+    \[
+        p'(f_B(b))=f_C(p(b))=f_C(c)=c'=p'(b'),
+    \]
+    so $b'(f_B(b))^{-1}\in \ker(p')=\im(i')$.
+    Thus $b'(f_B(b))^{-1}=i'(a')$ for some $a'\in A'$, giving
+    \[
+        b'=i'(a')\,f_B(b).
+    \]
+    Since $f_A$ is surjective, pick $a\in A$ with $f_A(a)=a'$.
+    Then
+    \[
+        f_B(i(a)b)=f_B(i(a))\,f_B(b)=i'(f_A(a))\,f_B(b)=i'(a')\,f_B(b)=b'.
+    \]
+    Hence $f_B$ is surjective.
+
+    Therefore $f_B$ is an isomorphism.
 \end{proof}
 
-We first establish the short exact sequence associated with the quotient map.
+Write $F=F_{0,n}(\mathbb R^2)$ and $B=B_{0,n}(\mathbb R^2)$. The quotient map $p:F\to B$ relates loops in the ordered and unordered configuration spaces.
 
-\begin{lem}\label{lem:braid-covering}
-The map $p:F\to B$ is a covering map, and there is a short exact sequence
-\[
-1\longrightarrow\pi_1(F,z_0)
-\xrightarrow{p_*}\pi_1(B,\bar z_0)
-\xrightarrow{\Phi}S_n\longrightarrow 1.
-\]
+\begin{lem}\label{lem:braid-cover}
+    Let $\Phi$ assign to a loop class in $\pi_1(B,\bar z_0)$ the permutation determined by the endpoint of its lift from $z_0$. Then the following sequence is exact.
+    \[
+        1 \longrightarrow \pi_1(F,z_0)
+        \xrightarrow{\,p_*\,}\pi_1(B,\bar z_0)
+        \xrightarrow{\,\Phi\,} S_n \longrightarrow 1.
+    \]
 \end{lem}
-
 \begin{proof}
-We first show that $p$ is a covering map, and then use lifting to prove
-that $p_*$ is injective. The map $p$ forgets the order of the points:
-two ordered configurations have the same image precisely when one is
-obtained from the other by a permutation of its coordinates.
 
-Fix an unordered configuration $\bar w=\{w_1,\ldots,w_n\}$ and choose
-pairwise disjoint open disks $D_i$ containing $w_i$. Let $U$ be the set
-of unordered configurations containing exactly one point in each disk.
-For each $\sigma\in S_n$, define the open set
-\[
-V_\sigma=\{(x_1,\ldots,x_n)\in F:
-                     x_i\in D_{\sigma(i)}\text{ for all }i\}.
-\]
-Because the disks are disjoint, the sets $V_\sigma$ are pairwise disjoint, and
-\[
-p^{-1}(U)=\bigsqcup_{\sigma\in S_n}V_\sigma.
-\]
-Thus $U$ is open in the quotient topology and contains $\bar w$.
-Every configuration in $U$ has a unique ordering compatible with the
-disk assignment $D_{\sigma(1)},\ldots,D_{\sigma(n)}$, so the restriction
-$p|_{V_\sigma}:V_\sigma\to U$ is a continuous bijection.
-The quotient map is open, since the inverse image of the image of an
-open set is the union of its translates under $S_n$. Each restriction
-is therefore a homeomorphism, proving that $p$ is a covering map.
+    First, we show that $p_*$ is injective. The map $p$ forgets the order of the points. Two ordered configurations have the same image precisely when one is obtained from the other by permuting the coordinates.
 
-We now give the lifting argument for injectivity; see also
-\cite[Proposition~1.31]{Hatcher}. Suppose that $\alpha$ is a loop in
-$F$ at $z_0$ and $p_*([\alpha])=1$. Then $p\circ\alpha$ is homotopic
-relative to its endpoints to the constant loop at $\bar z_0$. Thus
-there is a homotopy $H:I\times I\to B$ satisfying
-\[
-\begin{gathered}
-H(s,0)=p(\alpha(s)),\qquad H(s,1)=\bar z_0,\\
-H(0,t)=H(1,t)=\bar z_0.
-\end{gathered}
-\]
-The homotopy lifting property gives a lift
-$\widetilde H:I\times I\to F$ with
-$\widetilde H(s,0)=\alpha(s)$. Both side edges
-$t\mapsto\widetilde H(0,t)$ and $t\mapsto\widetilde H(1,t)$ lie in
-the discrete fiber $p^{-1}(\bar z_0)$ and start at $z_0$. Since $I$ is
-connected, they are constant at $z_0$. The same argument applies to the
-top edge: $p(\widetilde H(s,1))=\bar z_0$ for every $s$, and
-$\widetilde H(0,1)=z_0$, so $\widetilde H(s,1)=z_0$ for every $s$.
-Consequently $\widetilde H$ contracts $\alpha$ while fixing its endpoints.
-Hence $[\alpha]=1$, as required.
+    We claim that $p$ is a covering map.
 
-Next we define $\Phi$. Intuitively, it forgets the detailed motion of
-the points and records only how their labels are rearranged after the
-loop is lifted to the ordered configuration space. More precisely, let
-$\widetilde\gamma$ be the unique lift of a loop $\gamma$ at $\bar z_0$
-with $\widetilde\gamma(0)=z_0$. Its endpoint lies in
-$p^{-1}(\bar z_0)$, which consists of all reorderings of $z_0$.
-There is therefore a unique $\sigma\in S_n$ with
-$\widetilde\gamma(1)=\sigma\cdot z_0$, and we set
-\[
-\Phi:\pi_1(B,\bar z_0)\longrightarrow S_n,
-\qquad \Phi([\gamma])=\sigma.
-\]
-With our convention, $\sigma$ sends a final position to the label of
-the point arriving there. Homotopy lifting shows that the endpoint of
-the lift is unchanged under a based homotopy, so $\Phi$ is well defined.
-If the lifts of $\gamma$ and $\delta$ end at
-$\sigma\cdot z_0$ and $\tau\cdot z_0$, respectively, then the lift
-of their concatenation follows $\widetilde\gamma$ and then
-$\sigma\cdot\widetilde\delta$. It ends at
-$(\sigma\tau)\cdot z_0$, so $\Phi$ is a homomorphism.
+    Fix $\bar z=\{c_1,\dots,c_n\}\in B$.
+    Choose pairwise disjoint open disks $D_1,\dots,D_n\subset\mathbb{R}^2$ with $c_i\in D_i$.
+    Let $U\subset B$ be the set of unordered configurations $\{w_1,\dots,w_n\}$ such that
+    each disk $D_i$ contains exactly one of the points $w_j$.
+    The set $U$ is an open neighborhood of $\bar z$, as its inverse image is the following union of open sets.
 
-To see that $\Phi$ is surjective, exchange $a_i$ and $a_{i+1}$ along
-opposite semicircles in a disk containing no other basepoint, while
-keeping all other points fixed. This is a loop in the unordered
-configuration space, and its image is $(i\ i+1)$. These adjacent
-transpositions generate $S_n$, proving surjectivity.
+    For each permutation $\sigma\in S_n$, define the open subset
+    \[
+        V_\sigma:=\{(w_1,\dots,w_n)\in F_{0,n}(\mathbb{R}^2):\ w_i\in D_{\sigma(i)}\ \text{for all } i\}.
+    \]
+    Because the disks are disjoint, the sets $V_\sigma$ are pairwise disjoint, and it is easy to verify that
+    \[
+        p^{-1}(U)=\bigsqcup_{\sigma\in S_n} V_\sigma.
+    \]
+    For each $\sigma$, the restriction $p|_{V_\sigma}:V_\sigma\to U$ is a continuous bijection because each configuration in $U$ has a unique ordering with its $i$th point in $D_{\sigma(i)}$. It is also open, since the inverse image under $p$ of the image of an open set is the union of its translates under $S_n$. Thus each restriction is a homeomorphism.
+    Therefore $p:F\to B$ is a covering map.
 
-Finally, we check exactness in the middle. If $\Phi([\gamma])=1$, then
-$\widetilde\gamma(1)=z_0$, so $\widetilde\gamma$ is a loop in $F$ and
-\[
-[\gamma]=[p\circ\widetilde\gamma]
-          =p_*([\widetilde\gamma])\in\im p_*.
-\]
-Conversely, suppose $[\gamma]=p_*([\alpha])$ for a loop $\alpha$ at
-$z_0$. We may represent this class by $p\circ\alpha$, whose lift
-starting at $z_0$ is $\alpha$. Its endpoint is again $z_0$, so
-$\Phi([\gamma])=1$. Therefore $\ker\Phi=\im p_*$, completing the proof.
+    We now use homotopy lifting to show that $p_*$ is injective \cite[Section~1.3]{Hatcher}. Let $[\alpha]\in\ker(p_*)$. Then $p\circ\alpha$ is homotopic to the constant loop relative to its endpoints. Lift such a homotopy $H:I\times I\to B$ to $\widetilde H:I\times I\to F$ with $\widetilde H(s,0)=\alpha(s)$. Both side edges lie in the discrete fiber $p^{-1}(\bar z_0)$ and start at $z_0$, so they are constant at $z_0$. The top edge also lies in this fiber and starts at $z_0$, so it too is constant. Thus $\widetilde H$ contracts $\alpha$ relative to its endpoints, giving $[\alpha]=1$.
+
+    Next, we define $\Phi$ and show that it is surjective. Intuitively, $\Phi$ forgets the detailed motion of the points and records only their rearrangement at the end of a loop.
+
+    More concretely, given a representative $\gamma$ of $[\gamma]\in\pi_1(B,\bar z_0)$, let
+    $\widetilde\gamma:I\to F_{0,n}(\mathbb{R}^2)$ be its unique lift with $\widetilde\gamma(0)=z_0$.
+    Then $\widetilde\gamma(1)\in p^{-1}(\bar z_0)$.
+
+    The fiber $p^{-1}(\bar z_0)$ consists of all reorderings of $z_0$, so there is a unique permutation $\sigma\in S_n$ such that $\widetilde\gamma(1)=\sigma\cdot z_0$. We define
+    \[
+        \Phi:\pi_1\!\big(B_{0,n}(\mathbb{R}^2),\bar z_0\big)\longrightarrow S_n,
+        \qquad
+        \Phi([\gamma])=\sigma.
+    \]
+    Homotopy lifting shows that $\Phi$ is well defined, since the lifted endpoint varies continuously in a discrete fiber. We use the convention that the product $\gamma\eta$ traverses $\gamma$ first. If lifts of $\gamma$ and $\eta$ end at $\sigma\cdot z_0$ and $\tau\cdot z_0$, respectively, the lift of their product follows $\tilde\gamma$ and then $\sigma\cdot\tilde\eta$. It ends at $(\sigma\tau)\cdot z_0$, so $\Phi$ is a homomorphism.
+
+    For each adjacent transposition $(i\,\,i+1)$, exchange $a_i$ and $a_{i+1}$ along opposite semicircles in a disk containing no other basepoint. Keeping the other points fixed gives a loop in $B$ with that endpoint permutation. These transpositions generate $S_n$, so $\Phi$ is surjective.
+
+    Lastly, we check exactness in the middle. Suppose $[\gamma]\in\ker(\Phi)$, and let $\widetilde\gamma$ be its lift starting at $z_0$. Since $\Phi([\gamma])=e$, we have $\widetilde\gamma(1)=z_0$, so $\widetilde\gamma$ is a loop in $F$ based at $z_0$.
+
+    It follows that $[\gamma]=[p\circ\widetilde\gamma]=p_*([\widetilde\gamma])\in \im(p_*)$.
+
+    Conversely, if $[\gamma]=p_*([\alpha])$ for a loop $\alpha$ in $F$ based at $z_0$, use $p\circ\alpha$ as a representative of $[\gamma]$. Its lift starting at $z_0$ is $\alpha$ and therefore ends at $z_0$.
+
+    Hence $\Phi([\gamma])=e$, so $[\gamma]\in\ker(\Phi)$.
+    Thus $\ker(\Phi)=\im(p_*)$, completing the proof.
 \end{proof}
 
-For the Artin braid group, sending $\sigma_i$ to the transposition $(i\ i+1)$
-defines a surjective homomorphism $\rho:B_n\to S_n$, since these
-transpositions satisfy the defining relations and generate $S_n$.
-The subgroup $P_n=\ker\rho$ is the \emph{pure braid group}.
-Therefore,
+For the Artin braid group, sending $\sigma_i$ to the adjacent transposition $(i\,\,i+1)$ defines a homomorphism $\rho:B_n\rightarrow S_n$, since the transpositions satisfy the Artin relations. They generate $S_n$, so $\rho$ is surjective. Its kernel $P_n$ is called the pure braid group. Therefore we obtain the short exact sequence
 \[
-1\longrightarrow P_n\longrightarrow B_n
-\xrightarrow{\rho}S_n\longrightarrow1
+    1\longrightarrow P_n\longrightarrow B_n\xrightarrow{\rho}S_n\longrightarrow1.
 \]
-is exact.
 
-To construct the comparison map, we first distinguish geometric braids
-from the group given by the Artin presentation.
+We now connect the two short exact sequences by following the strands of a braid. A geometric braid consists of $n$ disjoint strands in $\mathbb R^2\times I$, each meeting every horizontal plane $\mathbb R^2\times\{t\}$ once and joining the prescribed sets of endpoints. Two braids are equivalent if one deforms continuously into the other through such braids with endpoints fixed. Their product is given by stacking, with the first braid traversed first. We use Artin's presentation theorem, which identifies this group of geometric braid classes with $B_n$ by sending each generator $\sigma_i$ to the positive elementary exchange of strands $i$ and $i+1$ \cite[Theorem~1.12]{KT}.
 
-\begin{defn}[Geometric braid]
-A \emph{geometric braid} on $n$ strands consists of paths
-$b_i:[0,1]\to\mathbb R^2$ such that $b_i(0)=a_i$, the endpoints
-$b_i(1)$ are a permutation of the $a_i$, and
-$b_i(t)\neq b_j(t)$ whenever $i\neq j$. Its strands are the graphs
-$t\mapsto(b_i(t),t)$ in $\mathbb R^2\times[0,1]$.
-Two such braids are equivalent if they are joined by a continuous
-family of geometric braids with each strand's endpoints fixed.
-Their equivalence classes form a group $G_n$ under stacking, with the
-first factor traversed first. The subgroup $G_n^0$ consists of the
-\emph{pure geometric braids}, for which $b_i(1)=a_i$ for every $i$.
-\end{defn}
+Let $\beta:[0,1]\to B_{0,n}(\mathbb{R}^2)$ be a loop based at $\bar z_0$.
+Since $p$ is a covering map, $\beta$ has a unique lift $\widetilde\beta:I\to F$ with $\widetilde\beta(0)=z_0$.
 
-The identity is represented by the vertical strands. Reversing the
-strands and relabeling them at their new starting points gives the inverse.
-Define $\eta:G_n\to S_n$ by
-$\eta([b])=\sigma$ when $b_i(1)=a_{\sigma^{-1}(i)}$.
-As in the proof of Lemma~\ref{lem:braid-covering}, stacking
-corresponds to multiplication of these permutations. Elementary
-exchanges show that $\eta$ is surjective, so
-\[
-1\longrightarrow G_n^0\longrightarrow G_n
-\xrightarrow{\eta}S_n\longrightarrow 1
-\]
-is exact.
+Write $\widetilde\beta(t)=(\widetilde\beta_1(t),\dots,\widetilde\beta_n(t))$ with
+$\widetilde\beta_i(t)\in\mathbb{R}^2$.
+The $n$ paths $t\mapsto(\widetilde\beta_i(t),t)$ in $\mathbb{R}^2\times I$
+form a geometric braid. Let $\xi([\beta])\in B_n$ be the element corresponding to its braid class under Artin's presentation theorem.
 
-Now we define $\xi$ using coordinate paths.
-
-Let $\beta:I\to B$ be a loop at $\bar z_0$. Since $p$ is a covering,
-there is a unique lift $\widetilde\beta:I\to F$ starting at $z_0$.
-Write
-\[
-\widetilde\beta(t)=
- (\widetilde\beta_1(t),\ldots,\widetilde\beta_n(t)).
-\]
-At every time $t$, these $n$ points are distinct. Thus the paths
-$t\mapsto(\widetilde\beta_i(t),t)$ form disjoint strands in
-$\mathbb R^2\times I$, with endpoints in the prescribed basepoint set.
-Define $\xi([\beta])$ to be the geometric braid class of these strands.
-
-\begin{lem}\label{lem:braid-comparison}
-The map $\xi:\pi_1(B,\bar z_0)\to G_n$ is a well-defined group homomorphism.
+\begin{lem}
+    The map $\xi$ is a well-defined group homomorphism.
 \end{lem}
-
 \begin{proof}
-If two loops $\beta_0$ and $\beta_1$
-are homotopic relative to their endpoints, their homotopy lifts to a
-continuous family of paths in $F$. The lifted endpoints remain fixed
-because they vary continuously in a discrete fiber. Taking coordinate
-graphs therefore gives an equivalence of geometric braids. Moreover,
-concatenating loops traces the first braid and then the second, exactly
-as in stacking. Hence
-$\xi:\pi_1(B,\bar z_0)\to G_n$ is a group homomorphism.
+    If two loops $\beta_0,\beta_1$ are homotopic relative to their endpoints, homotopy lifting gives a homotopy between their lifts. The lifted endpoints stay fixed because they lie in a discrete fiber. Taking the graphs of the coordinate paths gives an isotopy of the resulting braids. Thus $\xi$ is well defined.
+    Concatenation of loops corresponds to stacking of braids, so $\xi$ is a homomorphism.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:braid-equivalence}]
-Applying the same construction to an ordered configuration loop gives
-a pure braid, because every coordinate returns to its starting point.
-This defines $\xi_0:\pi_1(F,z_0)\to G_n^0$, and the constructions
-preserve endpoint permutations. Consequently the following diagram
-commutes and has exact rows:
-\[
-\begin{tikzcd}[column sep=small]
-1\arrow[r]&\pi_1(F,z_0)\arrow[r,"p_*"]\arrow[d,"\xi_0"']
-&\pi_1(B,\bar z_0)\arrow[r,"\Phi"]\arrow[d,"\xi"']
-&S_n\arrow[r]\arrow[d,equal]&1\\
-1\arrow[r]&G_n^0\arrow[r]&G_n\arrow[r,"\eta"']&S_n\arrow[r]&1.
-\end{tikzcd}
-\]
-By the short five lemma, $\xi$ is an isomorphism if $\xi_0$ is.
-We prove that $\xi_0$ is an isomorphism by induction on the number of points.
+\begin{thm}\label{thm:braid}
+    The classical braid group on $n$ strands is isomorphic to the Artin braid group $B_n$.
+\end{thm}
+\begin{proof}
+    With our left action, $\Phi$ sends each final position to the original label of the strand arriving there. The same convention gives a homomorphism on geometric braids and sends each elementary exchange to its adjacent transposition, so it agrees with $\rho$. Thus $\rho\circ\xi=\Phi$. Together with Lemma~\ref{lem:braid-cover}, this gives a commutative diagram with exact rows.
+    \[
+        \begin{tikzcd}
+            1 \arrow[r] &
+            \pi_1(F) \arrow[r,"p_*"] \arrow[d,"\xi_0"'] &
+            \pi_1(B) \arrow[r,"\Phi"] \arrow[d,"\xi"'] &
+            S_n \arrow[r] \arrow[d,equal] &
+            1 \\
+            1 \arrow[r] &
+            P_n \arrow[r] &
+            B_n \arrow[r,"\rho"] &
+            S_n \arrow[r] &
+            1 .
+        \end{tikzcd}
+    \]
+    Here $\xi_0:\pi_1(F,z_0)\to P_n$ is given by $\xi\circ p_*$, with codomain restricted to the pure braid group.
+    By Lemma~\ref{lem:short-five}, it suffices to prove that $\xi_0$ is an isomorphism. We do this by induction on the number of strands.
 
-For this argument, write $X_r=F_{0,r}(\mathbb R^2)$ and
-$z^{(r)}=(a_1,\ldots,a_r)$, and denote the pure comparison map by
-$\xi_{0,r}:\pi_1(X_r,z^{(r)})\to G_r^0$.
-Consider the projection omitting the last point,
-\[
-q_n:X_n\longrightarrow X_{n-1},\qquad
-(x_1,\ldots,x_n)\longmapsto(x_1,\ldots,x_{n-1}).
-\]
-The local construction in Theorem~\ref{thm:fadell-neuwirth} also applies
-when the last point is forgotten, so $q_n$ is a Fadell--Neuwirth bundle.
-Its fiber over $z^{(n-1)}$ is the punctured plane
-\[
-R_n=\mathbb R^2\setminus\{a_1,\ldots,a_{n-1}\},
-\]
-based at $a_n$. Since $R_n$ is homotopy equivalent to a wedge of
-$n-1$ circles, its fundamental group is free on $n-1$ generators.
-Also, $X_{n-1}$ is aspherical by
-Corollary~\ref{cor:plane-aspherical}, so $\pi_2(X_{n-1})=0$.
-Together with the path connectedness of $R_n$, this turns the relevant
-part of the long exact sequence into
-\[
-1\longrightarrow\pi_1(R_n)\longrightarrow\pi_1(X_n)
-\xrightarrow{(q_n)_*}\pi_1(X_{n-1})\longrightarrow1.
-\]
-We suppress the specified basepoints in this sequence and the diagram below.
+    For $n=1$, both $\pi_1(F_{0,1}(\mathbb R^2))=\pi_1(\mathbb R^2)$ and $P_1$ are trivial. For $n\geq2$, consider the map that omits the last point,
+    \[
+        \pi:X_n\longrightarrow X_{n-1},\qquad
+        (x_1,\ldots,x_n)\longmapsto(x_1,\ldots,x_{n-1}),
+    \]
+    where $X_j=F_{0,j}(\mathbb R^2)$ is based at $(a_1,\ldots,a_j)$. The local construction in Theorem~\ref{thm:fadell-neuwirth} applies in disjoint coordinate balls around the first $n-1$ points. Applying the corresponding homeomorphisms simultaneously gives a local trivialization of $\pi$. Its fiber at the basepoint is $R_n=\mathbb{R}^2-\{a_1,\dots,a_{n-1}\}$, based at $a_n$. Since $R_n$ is homotopy equivalent to a wedge of $n-1$ circles, $\pi_1(R_n)$ is free on $n-1$ generators.
 
-For pure geometric braids, consider the map that deletes the last strand,
-\[
-d_n:G_n^0\longrightarrow G_{n-1}^0.
-\]
-By Artin's geometric analysis of strand deletion and insertion, $d_n$
-is surjective, and its kernel $U_n$ consists of classes that have a
-representative in which the first $n-1$ strands are vertical.
-Moreover, $U_n$ is free on $n-1$ generators, represented by moving the
-last strand once around each of the other strands along a standard
-system of based meridians
-\cite[Theorems~8 and~10; see also pp.~116--118]{Artin}.
-We use this geometric result without proof. A based meridian follows
-a chosen arc from $a_n$ to a small circle around one puncture, traverses
-the circle once, and returns along the arc. The arcs are chosen so
-that these meridians form a free basis of $\pi_1(R_n,a_n)$.
-Thus we have a short exact sequence
-\[
-1\longrightarrow U_n\longrightarrow G_n^0
-\xrightarrow{d_n}G_{n-1}^0\longrightarrow1.
-\]
-The construction by coordinate paths is compatible with forgetting the
-last point and deleting the last strand. Thus we have a second
-commutative diagram with exact rows:
-\[
-\begin{tikzcd}[column sep=small]
-1\arrow[r]&\pi_1(R_n)\arrow[r]\arrow[d,"\lambda_n"']
-&\pi_1(X_n)\arrow[r,"(q_n)_*"]\arrow[d,"\xi_{0,n}"']
-&\pi_1(X_{n-1})\arrow[r]\arrow[d,"\xi_{0,n-1}"']&1\\
-1\arrow[r]&U_n\arrow[r]&G_n^0\arrow[r,"d_n"']
-&G_{n-1}^0\arrow[r]&1.
-\end{tikzcd}
-\]
-The map $\lambda_n$ sends a based meridian around $a_i$ to the braid
-in which the last strand follows that meridian and the first $n-1$
-strands remain vertical. These meridians form a free basis of
-$\pi_1(R_n,a_n)$, and their images form the free basis of $U_n$
-described above. This correspondence between free bases proves that
-$\lambda_n$ is an isomorphism.
+    The projection has a based section. Given $(x_1,\ldots,x_{n-1})$, append the point $(1+\max_j\|x_j\|,0)$, which lies farther from the origin than any $x_j$. The section is continuous, and at the chosen basepoint it appends $a_n$. Since $\pi$ has a section, $\pi_*:\pi_1(X_n)\to\pi_1(X_{n-1})$ is surjective and the connecting map $\pi_2(X_{n-1})\to\pi_1(R_n)$ is zero. Exactness then gives the short exact sequence
+    \[
+        1 \longrightarrow \pi_1(R_n)
+        \longrightarrow \pi_1(X_n)
+        \xrightarrow{\ \pi_*\ } \pi_1(X_{n-1})
+        \longrightarrow 1.
+    \]
 
-For $n=1$, both $\pi_1(X_1)=\pi_1(\mathbb R^2)$ and $G_1^0$ are
-trivial. For $n=2$, the two sequences identify
-$\pi_1(X_2)\cong\mathbb Z$ and $G_2^0=U_2\cong\mathbb Z$;
-$\xi_{0,2}$ sends the meridian generator to the corresponding braid
-generator, so it is an isomorphism. Now assume that $\xi_{0,n-1}$ is
-an isomorphism. Applying the short five lemma to the last diagram
-shows that $\xi_{0,n}$ is an isomorphism as well.
+    For the pure braid group, consider the map that deletes the $n$th strand,
+    \[
+        f:P_n\longrightarrow P_{n-1},
+    \]
+    and write $U_n=\ker(f)$. To see that $f$ is surjective, take a pure braid with strands $(b_j(t),t)$ for $1\leq j<n$. At each height $t$, use the section above to append the point $(1+\max_j\|b_j(t)\|,0)$. The new strand avoids the others and starts and ends at $a_n$. Deleting it recovers the given braid. Thus we have a short exact sequence
+    \[
+        1 \longrightarrow U_n \longrightarrow P_n \xrightarrow{\,f\,} P_{n-1} \longrightarrow 1,
+    \]
+    where $U_n$ is free on the $n-1$ standard braids $A_{i,n}$ by Artin's braid combing theorem \cite[pp.~116--118]{Artin}. For the generators in this notation, see \cite[Theorem~1.16 and Figure~1.10]{KT}. Each has a representative with the first $n-1$ strands fixed and the last strand following a based meridian around $a_i$. A meridian follows an arc from $a_n$ to a small circle around $a_i$, goes once around that circle, and returns along the arc.
 
-This completes the induction. Returning to the first diagram, the
-short five lemma shows that $\xi:\pi_1(B,\bar z_0)\to G_n$ is an
-isomorphism.
+    The construction of $\xi_0$ is compatible with forgetting the last point and deleting the last strand. Write $\xi_{0,n}$ to indicate the number of strands. A loop in $R_n$ gives a braid in $U_n$ by keeping the first $n-1$ points fixed and moving the last point along the loop. Denote this map by $\lambda_n$. We obtain a commutative diagram with exact rows.
+    \[
+        \begin{tikzcd}
+            1 \arrow[r] &
+            \pi_1(R_n) \arrow[r] \arrow[d,"\lambda_n"'] &
+            \pi_1(X_n) \arrow[r,"\pi_*"] \arrow[d,"\xi_{0,n}"'] &
+            \pi_1(X_{n-1}) \arrow[r] \arrow[d,"\xi_{0,n-1}"'] &
+            1 \\
+            1 \arrow[r] &
+            U_n \arrow[r] &
+            P_n \arrow[r,"f"] &
+            P_{n-1} \arrow[r] &
+            1 .
+        \end{tikzcd}
+    \]
+    For each $i<n$, take the based meridian traced by the last strand of $A_{i,n}$, using the standard arcs from $a_n$ to the small circles around the punctures. These arcs can be chosen disjoint except at $a_n$. These meridians form a free basis of $\pi_1(R_n)$. The left vertical map $\lambda_n$ sends each one to the corresponding $A_{i,n}$, since only the last coordinate moves. It therefore takes a free basis to a free basis and is an isomorphism.
 
-Finally, we use the Artin presentation theorem: sending $\sigma_i$ to
-the positive elementary geometric braid exchanging $a_i$ and $a_{i+1}$
-defines an isomorphism $\theta:B_n\to G_n$.
-We use this theorem without proof; see Artin~\cite{Artin} for the
-geometric theory and Fox--Neuwirth~\cite[Sections~6--7]{FoxNeuwirth}
-for the presentation. Its assertion is that the two displayed families
-of Artin relations give all relations among the elementary braids.
-Composing with $\theta^{-1}$ gives
-\[
-\theta^{-1}\circ\xi:
-\pi_1\big(B_{0,n}(\mathbb R^2),\bar z_0\big)
-\xrightarrow{\ \cong\ } B_n.
-\]
-Thus the classical braid group is isomorphic to the Artin braid group.
-Both maps preserve endpoint permutations, so this isomorphism also
-identifies $\pi_1(F,z_0)$ with the pure braid group $P_n$.
+    Assume inductively that $\xi_{0,n-1}$ is an isomorphism. The two outer vertical maps in the diagram are now isomorphisms, so the short five lemma gives that $\xi_{0,n}$ is an isomorphism as well.
+
+    Finally, applying the short five lemma to the earlier diagram with quotient $S_n$ shows that
+    \[
+        \xi:\pi_1\!\big(B_{0,n}(\mathbb{R}^2),\bar z_0\big)\xrightarrow{\ \cong\ } B_n,
+    \]
+    so the classical braid group is isomorphic to the Artin braid group.
 \end{proof}
 
-\section*{Acknowledgments}
 
-We would like to express our deep gratitude to my mentor, Dr. Carlos Servan,
-and also to Professor Peter May for suggesting the topic and guiding me
-through the original paper. We also want to thank our friends, including Shirley,
-Able, and Yichen, for their companionship and my parents for their
-unconditional support.
+\section*{Acknowledgments}  
+We would like to express our gratitude to the mentor, Carlos Servan, and to Professor Peter May for suggesting the topic and guiding me through the original paper. We also want to thank our friends, including Shirley, Able, and Yichen, for their companionship, and parents for their unconditional support.
 
-\begin{thebibliography}{9}
 
-\bibitem{Artin}
-E.~Artin.
-Theory of braids.
-\emph{Annals of Mathematics}, second series, \textbf{48}(1)
-(1947), 101--126.\newline
-\url{https://doi.org/10.2307/1969218}.
+\begin{thebibliography}{10}
 
-\bibitem{DummitFoote}
-D.~S. Dummit and R.~M. Foote.
-\emph{Abstract Algebra}, third edition.
-John Wiley \& Sons, 2004.
+\bibitem{lecture} 
+I. Moerdijk and M. Groth. Lecture 5: Fibrations and Homotopy Fibers. Algebraic Topology, Mastermath lecture notes. 2014.
+\url{https://www.math.ru.nl/~gutierrez/files/Lecture05.pdf}
 
 \bibitem{Fadell}
-E.~Fadell and L.~Neuwirth.
-Configuration spaces.
-\emph{Mathematica Scandinavica} \textbf{10} (1962), 111--118.\newline
-\url{https://doi.org/10.7146/math.scand.a-10517}.
-
-\bibitem{FoxNeuwirth}
-R.~H. Fox and L.~Neuwirth.
-The braid groups.
-\emph{Mathematica Scandinavica} \textbf{10} (1962), 119--126.\newline
-\url{https://doi.org/10.7146/math.scand.a-10518}.
+E. Fadell and L. Neuwirth. 
+Configuration Spaces. Mathematica Scandinavica 10 (1962), 111–118. \url{https://ncatlab.org/nlab/files/FadellNeuwirth-ConfigSpaces.pdf}
 
 \bibitem{Hatcher}
-A.~Hatcher.
-\emph{Algebraic Topology}.
-Cambridge University Press, 2002.\newline
-\url{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}.
+A. Hatcher. Algebraic Topology. Cambridge University Press, 2002.
 
-\bibitem{Hutchings}
-M.~Hutchings.
-\emph{Introduction to higher homotopy groups and obstruction theory}.
-Lecture notes, February 17, 2011.\newline
-\url{https://math.berkeley.edu/~hutching/teach/215b-2011/homotopy.pdf}.
+\bibitem{Aguilar}
+M. Aguilar, S. Gitler, and C. Prieto. Algebraic Topology from a Homotopical Viewpoint. Springer-Verlag, 2002.
+
 
 \bibitem{May}
-J.~P. May.
-\emph{A Concise Course in Algebraic Topology}.
-University of Chicago Press, 1999.\newline
-\url{https://www.math.uchicago.edu/~may/CONCISE/ConciseRevised.pdf}.
+J. P. May.
+A Concise Course in Algebraic Topology.
+University of Chicago Press. 1999. 
+
+\bibitem{Fulton}
+W. Fulton. 
+Algebraic Topology: A First Course. 
+Springer, 1995.
+
+\bibitem{Splitting}
+“Splitting lemma.” Wikipedia, The Free Encyclopedia, Wikimedia Foundation, accessed 26 August 2025.
+\url{https://en.wikipedia.org/wiki/Splitting_lemma}
+
+\bibitem{Serre-fibration}
+Michael Hutchings, \emph{Introduction to higher homotopy groups and obstruction theory},
+lecture notes (2011).
+\url{https://akramalishahi.github.io/Spring2018/homotopy.pdf}.
+
+\bibitem{DummitFoote}
+D.~S. Dummit and R.~M. Foote,
+\emph{Abstract Algebra}, 3rd ed.,
+John Wiley \& Sons, 2004.
+
+\bibitem{Weiss}
+M. Weiss. \emph{Topology 1}. Lecture notes, winter semester 2017--18.
+\url{https://ivv5hpp.uni-muenster.de/u/mweis_02/lehre/TopologieWS17-18/woch1_ws17.pdf}
+
+\bibitem{Artin}
+E. Artin. Theory of braids. \emph{Annals of Mathematics} 48 (1947), 101--126.
+\url{https://doi.org/10.2307/1969218}
+
+\bibitem{KT}
+C. Kassel and V. Turaev. \emph{Braid Groups}. Graduate Texts in Mathematics 247. Springer, 2008.
+\url{https://doi.org/10.1007/978-0-387-68548-9}
 
 \end{thebibliography}
+
 \end{document}
